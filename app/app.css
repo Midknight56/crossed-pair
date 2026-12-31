@@ -1,0 +1,196 @@
+/* The parts of the real app that the model (look.css) did not draw: the same colours, type, cards and buttons.
+   Where a real screen has no model, it is built from the same parts. */
+.hidden { display: none !important; }
+
+/* the wire sample in "Your data cable": the T568B colour of its inverter pin (plug.js) */
+.wire-sample.solid { background: var(--wire, #93532c); }
+.wire-sample.striped { background: repeating-linear-gradient(105deg, #fffdf5 0 7px, var(--wire, #8e4e29) 7px 14px); }
+
+/* Archivo is wider than the model's Arial: a little less pull between letters keeps the word gaps */
+.pitch h1, .answer-copy h1 { letter-spacing: -0.035em; }
+.site-name { letter-spacing: -0.03em; }
+
+/* the first screen's field labels sit above each field, as in the model */
+.field-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.field-pair > label { grid-row: 1; align-self: end; }
+.field-pair > input { grid-row: 2; }
+input::placeholder { color: #6b7f88; opacity: 1; }
+button.example { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.example small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+/* states: loading and errors, on the bench */
+.state { color: var(--white); background: var(--night); }
+.state-in { display: flex; align-items: center; gap: 28px; padding-block: 44px; min-height: 220px; }
+.state-text { font-size: 22px; font-weight: 700; line-height: 1.4; max-width: 620px; }
+.state .action { margin-top: 18px; }
+.state.error .state-text::before { content: ""; display: block; width: 52px; height: 5px; margin-bottom: 14px; border-radius: 3px; background: var(--coral); }
+.busy-plug { width: 200px; flex: none; }
+.busy-plug svg { width: 100%; height: auto; display: block; animation: busy 1.6s ease-in-out infinite; }
+@keyframes busy { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .busy-plug svg { animation: none; } }
+
+/* step 1: "Is this your inverter?" */
+.stepno { color: var(--yellow); font-family: var(--mono); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.answer-copy h1.q { font-size: clamp(30px, 3.2vw, 44px); }
+.answer-copy h1 span, .answer-copy .cable-h span { color: var(--yellow); }
+table.names { margin-top: 20px; border-collapse: collapse; font-size: 17px; }
+table.names th { text-align: left; padding: 6px 18px 6px 0; color: var(--silver); font-weight: 600; }
+table.names td { padding: 6px 0; font-family: var(--mono); font-weight: 700; }
+mark { background: var(--yellow); color: var(--night); border-radius: 2px; padding: 0 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.action.quiet { background: transparent; color: var(--white); border-color: #9eb8c7; box-shadow: none; }
+.action.quiet:hover { background: #ffffff14; }
+.evidence .action.quiet, .own .action.quiet { color: var(--ink); border-color: var(--ink); }
+.next, .do { margin-top: 16px; color: var(--silver); font-size: 15px; }
+.row-grid .paper-frame { flex-direction: column; align-items: stretch; }
+.cols { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.cols-cell { display: none; }  /* the phone picture is the model cell alone (the 700 px of its <source>) */
+@media (max-width: 700px) { .cols-wide { display: none; } .cols-cell { display: block; } }
+.rowcut img { width: 100%; height: auto; }
+.pages-box { padding: 20px 22px; border-radius: 8px; background: #ffffff10; border: 1px solid #9eb8c755; }
+.pages-box .hint { margin: 0 0 10px; color: #dce8ee; }
+.pages-box ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+
+/* the answer: its words on the bench */
+.answer-copy .reference.caption { margin-top: 12px; font-size: 14px; }
+.picked { margin-bottom: 14px; color: var(--silver); font-size: 15px; }
+.linkish { min-height: 44px; border: 0; background: none; color: var(--yellow); text-decoration: underline; font: inherit; cursor: pointer; padding: 0 4px; }
+.port-note p:first-child { font-size: 17px; line-height: 1.5; }
+.ask-maker { margin-top: 26px; }
+.ask-maker h2 { font-size: 20px; margin-bottom: 10px; }
+.question-box { display: flex; align-items: center; gap: 16px; padding: 14px 14px 14px 18px; border-radius: 8px; background: var(--paper); color: var(--ink); }
+.question-box p { flex: 1; font-size: 16px; line-height: 1.5; }
+.question-box code { font-family: var(--font); }
+.copy-button { flex: none; min-height: 44px; gap: 8px; padding: 0 16px; font-size: 16px; }
+.nocable.lead, .answer-copy .nocable { font-size: 20px; line-height: 1.5; color: #dce8ee; margin-top: 18px; max-width: 560px; }
+.whole-link { margin-top: 20px; }
+.whole-link .action { min-height: 44px; font-size: 16px; color: var(--white); }
+
+/* the drawing: names over and under the numbers, from the paper; a name too wide for its column is left out */
+.port-source { color: #b9cdd7; font-size: 13px; margin: -6px 0 10px; }
+figcaption .port-source { margin: 2px 0 0; }
+.answer-drawing figcaption .port-title { margin-top: 12px; }
+.signal-scale .pname { overflow: hidden; white-space: nowrap; min-height: 1.3em; }
+.signal-scale .pname.gone { color: transparent; }
+.signal-scale .pname.two { white-space: normal; line-height: 1.15; }  /* a CAN name is never cut */
+.signal-scale.lower { margin-top: 2px; }
+.noport { color: var(--yellow); font-size: 15px; margin: 4px 0 8px; }
+.ask-error { color: #9b2c12; font-size: 16px; font-weight: 700; margin: 10px 0 0; }
+.pin-one { display: flex; align-items: center; gap: 12px; margin: 14px auto 0; padding: 10px 12px; text-align: left;
+  color: #f8fcfd; font-size: 15px; line-height: 1.4; border: 1px solid #5d7a8a; border-radius: 8px; }
+.pin-one-icon { flex: 0 0 auto; width: 42px; height: 56px; color: #cfe0e8; }
+.pin-one-icon .one { fill: var(--yellow); }
+@media (max-width: 760px) { .pin-one-icon { width: 39px; height: 52px; } }
+.empty-drawing > span { font-size: 22px; font-weight: 700; }
+.nowire .answer-drawing .plug-art > svg { opacity: .9; }
+
+/* choices and two layouts: the cuts on the bench, the buttons under the question */
+.cut-stack { display: grid; gap: 18px; min-width: 0; }
+.cut-stack .paper-frame img { max-height: 340px; width: auto; max-width: 100%; }
+.choose { margin-top: 8px; }
+.answer-grid.top { align-items: start; }
+.answer-grid.top > .answer-copy { padding-top: 8px; }
+.choose .option { display: flex; width: 100%; max-width: 560px; justify-content: flex-start; text-align: left; margin-top: 12px; min-height: 52px; padding: 10px 18px; line-height: 1.35; font-size: 16px; }
+.two-layouts { border-left: 4px solid var(--yellow); padding-left: 16px; }
+
+/* not sure: the table pans sideways inside its own frame on a phone, never the page */
+.unsure-cut .paper-frame { display: block; overflow-x: auto; }
+.unsure-cut .pan img { display: block; width: 100%; height: auto; }
+
+/* the papers below the bench */
+.proof img.wholepage { width: 100%; max-height: none; }
+a.wholepage { display: block; width: 100%; }
+.empty-h { margin-top: 18px; font-size: 16px; font-weight: 700; }
+.empty-pins.loose { margin-top: 24px; }
+.empty-pins { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.evidence .cite, .cite { color: var(--muted); font-size: 14px; }
+.instrument .cite { color: #d2e1e8; }
+.typed { border-collapse: collapse; font-family: var(--mono); font-size: 15px; }
+.typed th, .typed td { border: 1px solid #c9d4d8; padding: 5px 12px; text-align: left; }
+.typed tr.used td { background: #fff3bf; font-weight: 700; }
+.typed-note { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.set-list { margin: 0; padding-left: 20px; line-height: 1.7; }
+.mono { font-family: var(--mono); }
+.word { margin-top: 14px; color: var(--muted); font-size: 15px; }
+.names2 { font-size: 17px; line-height: 1.5; }
+.warn.caution.soft { background: #fff3bf; font-weight: 400; max-width: none; }
+.warn q { display: block; margin-top: 6px; font-size: 17px; quotes: "\201C" "\201D"; }
+.quote { padding: 16px; font-family: var(--mono); background: white; border: 1px solid #c9d4d8; border-radius: 8px; }
+.nolist-h { font-size: 26px; }
+.evidence > .evidence-row, .evidence > .settings-note + * { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); }
+.caveat { margin-top: 10px; font-size: 17px; line-height: 1.5; }
+.bigrow img.part { display: none; }
+.bigrow.split img.whole { display: none; }
+.bigrow.split img.part { display: block; }
+.pages-held { margin-top: 16px; padding-left: 20px; line-height: 1.7; color: #dce8ee; }
+.work { color: var(--muted); font-size: 13px; padding-block: 0 24px; }
+
+/* no manual: the file box, the "did you mean" buttons and the models we hold */
+.own { min-width: 0; padding: 24px; border-radius: 10px; background: var(--paper); color: var(--ink); }
+.own h2 { font-size: 24px; margin-bottom: 14px; }
+.drop { display: grid; place-items: center; min-height: 190px; padding: 22px; border: 2px dashed #7c919b; border-radius: 8px; text-align: center; background: white; }
+.drop.over { border-color: var(--ink); background: #fff8d6; }
+.drop.busy { border-style: solid; }
+.drop-icon { width: 34px; height: 34px; margin: 0 auto 8px; stroke: var(--ink); }
+.drop .big { font-size: 20px; font-weight: 700; }
+.drop .or { margin: 6px 0 14px; color: var(--muted); font-size: 15px; }
+.own .small { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.own .err { margin-top: 12px; padding: 10px 14px; border-radius: 6px; background: #ffe3dc; color: #7a2412; font-weight: 700; font-size: 15px; }
+.maybe { display: block; min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 1px solid var(--yellow); border-radius: 7px; background: transparent; color: var(--yellow); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.maybe:hover, .action.maybe:hover { background: #16384d; }  /* look.css .action:hover is light yellow: yellow words vanished */
+.otherway { margin-top: 18px; }
+.otherway a { color: var(--yellow); display: inline-block; min-height: 44px; line-height: 44px; }
+.heldlist { margin-top: 12px; color: #dce8ee; }
+.own-grid .heldlist, .own-grid > .heldlist { min-width: 0; }
+.heldbrand { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid #ffffff22; }
+.heldbrand > span { font-weight: 700; padding-top: 10px; }
+.held { min-height: 44px; margin: 0 6px 6px 0; padding: 6px 12px; border: 1px solid #9eb8c7; border-radius: 6px; background: transparent; color: var(--white); font: inherit; font-size: 15px; cursor: pointer; }
+
+/* keyboard focus seen everywhere */
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.evidence :focus-visible, .own :focus-visible, form :focus-visible { outline-color: var(--ink); }
+
+@media (max-width: 760px) {
+  /* fault 6: on a phone the drawing comes right after the pins ("7 to 4, 8 to 5"), the warning under it */
+  .answer-grid:not(.uncertain-grid):not(.own-grid):not(.row-grid):not(.held):not(.held-grid) { display: flex; flex-direction: column; align-items: stretch; }
+  .answer-grid:not(.uncertain-grid):not(.own-grid):not(.row-grid):not(.held):not(.held-grid) > .answer-copy { display: contents; }
+  .answer-copy > .picked { order: 0; } .answer-copy > h1 { order: 1; } .answer-copy > .connections { order: 2; } .answer-copy > .row-notes { order: 2; }
+  .answer-grid:not(.uncertain-grid):not(.own-grid):not(.row-grid):not(.held):not(.held-grid) { gap: 0; padding-block: 22px 30px; }
+  .answer-copy > .connections { margin-top: 14px; }
+  .answer-grid > .answer-drawing { order: 3; margin-top: 16px; }
+  .answer-drawing > .port-title:first-child { margin-bottom: 2px; }
+  .answer-drawing .port-source { margin: 0 0 4px; }
+  .answer-copy > .caution { margin-top: 14px; }
+  .answer-copy > .caution { order: 4; } .answer-copy > .empty-note { order: 5; } .answer-copy > .caption { order: 6; }
+  .answer-copy > .port-note { order: 7; } .answer-copy > .lead { order: 2; } .answer-copy > .ask-maker { order: 8; }
+  /* the plug goes into another device (a GX): said before the drawing, whose label says "Inverter" */
+  .answer-copy > .port-note.goes { order: 2; margin-top: 14px; }
+  .state-in { flex-direction: column; align-items: flex-start; gap: 16px; padding-block: 30px; }
+  .busy-plug { width: 150px; }
+  .heldbrand { grid-template-columns: minmax(0, 1fr); }
+  .question-box { flex-direction: column; align-items: stretch; }
+  .copy-button { align-self: flex-start; }
+  .choose .option { font-size: 15px; }
+}
+
+/* "Leave these pins empty" sits right on its lines; the model's rule gives every paragraph a big top gap */
+.pin-evidence article > .empty-h { margin: 20px 0 0; line-height: 1.3; }
+.pin-evidence article > .empty-h + .empty-pins { margin-top: 4px; }
+
+/* paused words: the two saved examples under the reason, and the line that marks an example as saved */
+.paused-examples { display: grid; gap: 12px; margin: 18px 0; max-width: 560px; }
+.paused-examples .example { min-height: 44px; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 10px; color: #fff; }
+.paused-examples .example:hover, .paused-examples .example:focus-visible { border-color: #ffd84d; }
+.paused-examples .example small { color: #c9d8df; }
+.saved-note { background: #fff3bf; color: #3a2f00; }
+.saved-note p { margin: 0; padding: 12px 0; font-size: 16px; line-height: 1.45; }
+.row-notes .silent-line { margin: 18px 0 0; }  /* the same space as the line above it */
+.printed-note { display: block; margin-top: 4px; }  /* "The page prints ..." under a cut */
+.whole-cell summary { display: flex; align-items: center; min-height: 44px; color: var(--yellow); text-decoration: underline; cursor: pointer; }  /* the whole long cell opens on a tap */
+.whole-cell p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.cite a, .reference a { color: inherit; text-decoration: underline; }  /* a manual's title opens its address */
+.bigrow.split .paper-frame { flex-direction: column; align-items: stretch; gap: 10px; }  /* the pieces stack, whole columns */
+.liveline { margin: 10px 0 0; font-size: 15px; }  /* before the first public day */
+/* the list's own link under a row picture: a whole tap target (44 px) */
+.rowcut .cite > a { display: inline-block; min-height: 44px; padding-block: 4px; box-sizing: border-box; }

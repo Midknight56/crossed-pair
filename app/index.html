@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1e2b">
+<title>Crossed Pair</title>
+<link rel="preload" href="fonts/archivo-800-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/selawk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="look.css"><link rel="stylesheet" href="app.css">
+<script src="plug.js"></script>
+</head>
+<body>
+<!-- The look of 29 Dec 2026 -->
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5.3 3.6 2 4.5v14c3.3-.9 7-.7 10 1.5 3-2.2 6.7-2.4 10-1.5v-14c-3.3-.9-7-.7-10 1.5Z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-inverter" viewBox="0 0 24 24"><rect x="3.5" y="2" width="17" height="18" rx="2.5"/><path d="M7 10c3-7 7 7 10 0M8 16h8M8 20v2m8-2v2"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M6 6V3h3v3m6 0V3h3v3M6 13.5h4m-2-2v4m6-2h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm9-9 5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 8V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.8a2 2 0 0 1 3.4 0l8 14A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.2Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6m-3 3 3-3 3 3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="site-name" href="./" id="home">Crossed Pair</a>
+      <div class="scope">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <p id="safety">Data cable and settings only. Follow each maker's manual.</p>
+      </div>
+    </div>
+    <div class="selection hidden" id="pairline"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="first" id="first">
+    <section class="instrument">
+      <div class="wrap opening">
+        <div class="pitch top">
+          <h1>Same plug.<br><span>Wrong pins?</span></h1>
+          <p>A network cable can fit your solar inverter and battery but send data to the wrong pins. We draw your cable from both manuals.</p>
+        </div>
+        <figure class="comparison two">
+          <div class="compare-grid">
+            <h2 class="left">Shop cable</h2>
+            <h2 class="right">From the manuals</h2>
+            <div class="left pin-scale upper" id="s1a"></div>
+            <div class="right pin-scale upper" id="s2a"></div>
+            <div class="left plug-art" id="p1" role="img" aria-label="The shop cable runs straight through. The inverter sends data on pins 7 and 8. The battery expects it on pins 4 and 5."></div>
+            <div class="axis" aria-hidden="true"><span>Inverter</span><b>Data pins</b><span>Battery</span></div>
+            <div class="right plug-art" id="p2" role="img" aria-label="The cable from the manuals joins inverter pin 7 to battery pin 4 and inverter pin 8 to battery pin 5. All other slots are empty."></div>
+            <div class="left pin-scale lower" id="s1b"></div>
+            <div class="right pin-scale lower" id="s2b"></div>
+            <p class="left verdict wrong">Wrong pins</p>
+            <p class="right verdict correct">Pins match</p>
+          </div>
+          <figcaption><span>Victron cable manual, page 2</span><span aria-hidden="true">·</span><span>Deye SE-G5.1 Pro-B, page 10</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap workspace" id="askwrap">
+    <form class="ask" id="ask" autocomplete="off">
+      <div class="form-grid">
+        <fieldset>
+          <legend><span class="device-heading"><svg class="icon" aria-hidden="true"><use href="#i-inverter"/></svg>Your inverter</span></legend>
+          <div class="field-pair">
+            <label for="ib"><span>Brand</span></label><input id="ib" name="ib" placeholder="Victron" spellcheck="false">
+            <label for="im"><span>Model <span class="label-hint">on the nameplate</span></span></label><input id="im" name="im" placeholder="MultiPlus-II 48/5000" spellcheck="false">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="device-heading"><svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg>Your battery</span></legend>
+          <div class="field-pair">
+            <label for="bb"><span>Brand</span></label><input id="bb" name="bb" placeholder="Deye" spellcheck="false">
+            <label for="bm"><span>Model</span></label><input id="bm" name="bm" placeholder="SE-G5.1 Pro-B" spellcheck="false">
+          </div>
+        </fieldset>
+        <button type="submit" id="go" class="action draw go">Draw my cable<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="liveline" id="liveline" hidden></p>
+        <p class="ask-error" id="askerr" role="alert" hidden></p>
+      </div>
+    </form>
+    <nav class="examples ready" id="ready" aria-label="Finished examples">
+      <h2>Open an example</h2>
+      <button type="button" class="example" id="ex1" data-example="victron-deye"><span><strong>Victron and Deye</strong><small>The pins differ. See the crossed cable.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="example" id="ex2" data-example="felicity-deye"><span><strong>Felicity and Deye</strong><small>One manual has no pin table. See what to ask.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </nav>
+  </div>
+
+  <div id="out" aria-live="polite"></div>
+  <p class="wrap work" id="work"></p>
+</main>
+<script src="first.js"></script>
+<script src="paused.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+{
+  "deye-0133": {
+    "maker": "Deye",
+    "title": "Approved Battery list (Deye inverters, batteries of other brands)",
+    "doc_id": "DY-LV48-0133",
+    "date": "2026-12-02",
+    "url": "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf",
+    "copy": "maker's own site",
+    "read": "2026-12-20",
+    "sha256_16": "50e087ca6c4a6bd9",
+    "notes": "10 pages. Page 10 carries the header DY-LV48-0132, 2026-10-19 inside this file. Newest Deye LV battery list found on 20 Dec 2026.",
+    "proof": {
+      "shape": "battery_rows",
+      "inverter_brand": "Deye",
+      "battery_cols": [
+        0,
+        1
+      ],
+      "setting_cols": {
+        "3": "Inverter Setup"
+      },
+      "no_signs": [],
+      "no_signs_note": "no 'no' sign in the paper",
+      "marks": "none; numbered notes on page 10"
+    }
+  },
+  "deye-0002": {
+    "maker": "Deye",
+    "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+    "doc_id": "DY-LV48-0002",
+    "date": "2025-05-07",
+    "url": "https://solarcamp24.de/mediafiles/Sonstiges/Deye%20Approved%20Inverter%20list%20(DY-LV48-0002)%20%C3%98h9M%20h20250507.docx.pdf",
+    "copy": "seller's copy (solarcamp24.de). No newer version was found on Deye's own sites on 20 Dec 2026",
+    "read": "2026-12-20",
+    "sha256_16": "a2fbc94f665b40c7",
+    "notes": "2 pages. Brand level: each brand reads 'All the Low voltage inverter series'. Note 2: the purchaser should confirm with the inverter supplier.",
+    "proof": {
+      "shape": "title_battery",
+      "title_pattern": "PRODUCTS\\s*(.*?)Inverter list",
+      "inverter_cols": [
+        0,
+        1
+      ],
+      "value_cols": [
+        2,
+        3
+      ],
+      "setting_cols": {
+        "3": "Battery Setup"
+      },
+      "no_signs": [],
+      "no_signs_note": "no 'no' sign in the paper",
+      "marks": "none; numbered notes on page 2"
+    }
+  },
+  "pylontech-2.38": {
+    "maker": "Pylontech",
+    "title": "Compatibility List of Pylontech ESS and Inverters Ver.2.38 (48V ESS pages 4 to 8)",
+    "doc_id": "Ver.2.38",
+    "date": "2025-06-06",
+    "url": "https://www.memodo.de/mwdownloads/dc1993ea00d950af882b38f95c81fa2d",
+    "copy": "seller's copy (memodo.de). Newest 48V version found on 20 Dec 2026; Ver.2.41 (2026-02-02) holds high voltage only",
+    "read": "2026-12-20",
+    "sha256_16": "357fd1ab9cb48915",
+    "notes": "Footnote d: Force L1/L2 is not compatible with SMA SI series. Footnote h (GoodWe GW-ES/ES-C10): not compatible with Pelio-L and UF5000.",
+    "proof": {
+      "shape": "battery_cell",
+      "inverter_cols": [
+        0,
+        1
+      ],
+      "battery_col": 2,
+      "no_signs": [],
+      "no_signs_note": "The battery cell lists the batteries; a battery not in it is not named. The paper prints no 'no' sign.",
+      "marks": "letters a to h on the brand, model or application cell; explained on page 3 (high voltage table) and page 8 (48V tables)",
+      "glued_marks": "abcdefgh",
+      "groups": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "groups_note": "pages 1 to 3 hold the high voltage table, pages 4 to 7 the 48V table; a merged battery cell is printed on one page only"
+    }
+  },
+  "solax-2026-11-26": {
+    "maker": "SolaX",
+    "title": "Compatible Inverter List (SolaX low voltage batteries, inverters of other brands)",
+    "doc_id": "third-party compatibility letter, low voltage",
+    "date": "2026-11-26",
+    "url": "https://www.solaxpower.com/uploads/file/third-party-compatibility-letter-for-low-voltage-energy-storage-inverters-en.pdf",
+    "copy": "maker's own site",
+    "read": "2026-12-20",
+    "sha256_16": "879fc6e18e78efce",
+    "notes": "1 page. Products LD53, LD150, LD51, LD117, LD143, LD160, LD5, LD16, LD14, LD20, LD32. 13 inverter brands, brand level.",
+    "proof": {
+      "shape": "title_battery",
+      "title_pattern": "PRODUCTS:?\\s*([^\\n]*)",
+      "inverter_cols": [
+        0,
+        1
+      ],
+      "value_cols": [
+        2
+      ],
+      "no_signs": [],
+      "no_signs_note": "no 'no' sign in the paper",
+      "marks": "none"
+    }
+  },
+  "dyness-2026-07-15": {
+    "maker": "Dyness",
+    "title": "List of the Inverter Brands Compatible with Dyness Low-voltage Batteries",
+    "doc_id": "Last updated 15/07/2026",
+    "date": "2026-07-15",
+    "url": "https://www.inverter-warehouse.co.za/cdn/shop/files/Dyness_-_Compatible_Inverter_List_20260715.pdf",
+    "copy": "seller's copy (inverter-warehouse.co.za) of the Dyness sheet. Newest found on 20 Dec 2026. The older 14/01/2026 version is on Dyness's own site: https://apac.dyness.com/Public/Uploads/uploadfile/files/20260205/diyaEN.pdf",
+    "read": "2026-12-20",
+    "sha256_16": "2e4a7530f11b9649",
+    "notes": "1 tall page. 48 inverter brands, each with types; every battery column ticked on every row. Batteries: DL5.0C, DL5.0C Pro, DL5.0F, PowerDepot G2, Powerbox G2, Powerbox G3, PowerBrick, PowerBrick Pro, PowerBrick Plus, PowerBrick SC, PowerBrick Max, PowerBrick Max20, STACK LV. Words: 'The inverters listed below are able to connect to dyness batteries.'",
+    "proof": {
+      "shape": "battery_header_cells",
+      "inverter_cols": [
+        2,
+        3
+      ],
+      "header_row": 0,
+      "no_signs": [
+        "",
+        "/",
+        "-",
+        "×",
+        "x"
+      ],
+      "no_signs_note": "'√' marks a yes; an empty cell: not explained in the paper",
+      "marks": "none"
+    }
+  },
+  "dyness-2024-02-22": {
+    "maker": "Dyness",
+    "title": "Compatible List of Dyness LV (48V&51V, 24V, 12V series), Revision 1.0",
+    "doc_id": "Revision 1.0",
+    "date": "2024-02-22",
+    "url": "https://enertik.com/wp-content/uploads/sites/3/documentos/folletos/dyness-compatible-list-lv-.pdf",
+    "copy": "seller's copy (enertik.com). The seller added an ENERTIK column on page 10; no row here uses it",
+    "read": "2026-12-20",
+    "sha256_16": "3f60885285a6b3ff",
+    "notes": "20 pages, one table per brand group, ticks per battery model. Page 2: 'Only the inverters listed below are approved to be connected to dyness batteries.' Older than the 2026 sheet, but the only Dyness list found that names B4850 and A48100 per cell.",
+    "proof": {
+      "shape": "inverter_columns",
+      "brand_row": 0,
+      "type_row": 2,
+      "battery_col": 1,
+      "no_signs": [
+        "",
+        "/",
+        "-",
+        "×",
+        "x"
+      ],
+      "no_signs_note": "'√' marks a yes; an empty cell: not explained in the paper",
+      "marks": "none"
+    }
+  },
+  "victron-wiki": {
+    "maker": "Victron Energy",
+    "title": "Battery Compatibility (batteries known to have been tested)",
+    "doc_id": "battery_compatibility:start",
+    "date": "undated web page, read 2026-12-20",
+    "url": "https://www.victronenergy.com/live/battery_compatibility:start",
+    "copy": "maker's own site (raw export)",
+    "read": "2026-12-20",
+    "sha256_16": "f4e78ee5f24400cb",
+    "notes": "29 battery brands. The page also says many other batteries are compatible and permitted under warranty with dealer support. So 'not on this list' is weaker here than on the others."
+  },
+  "byd-lvs-1.11": {
+    "maker": "BYD",
+    "title": "BYD Battery-Box Premium LVS Minimum Configuration List V1.11",
+    "doc_id": "V 1.11",
+    "date": "2024-01-16",
+    "url": "https://www.memodo.de/mwdownloads/9371cae9cf3f51bfa4177e7774390090",
+    "copy": "seller's copy (memodo.de); BYD's own links to its lists answered 404 on 25 Dec 2026",
+    "read": "2026-12-25",
+    "sha256_16": "5ade88ff1016c2f8",
+    "notes": "9 pages: on grid (p1-2), on grid + backup (p3-4), off grid (p5-6), inrush (p7-8), notes (p9). '/' cells: not for that phase or use. 'SolarEdge*': multiple towers are not supported.",
+    "proof": {
+      "shape": "title_battery",
+      "title_pattern": "(BYD BATTERY-BOX PREMIUM LVS[^\\n]*)",
+      "inverter_cols": [
+        0,
+        1
+      ],
+      "value_cols": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "no_signs": [
+        "/"
+      ],
+      "no_signs_note": "'/' in a phase column: not explained in the paper",
+      "marks": "'*' (SolarEdge*): explained under the table"
+    }
+  },
+  "byd-hvb-1.6": {
+    "maker": "BYD",
+    "title": "BYD Battery-Box HVB&HVM+&HVS+ Compatible Inverter List V1.6",
+    "doc_id": "V1.6",
+    "date": "2026-03-19",
+    "url": "https://res.cloudinary.com/gpceurope/image/upload/v1774342773/fpxpqlphkimyfn9xgtkz.pdf",
+    "copy": "seller's copy (GPC Europe); no date printed, 2026-03-19 is the date the PDF was made",
+    "read": "2026-12-25",
+    "sha256_16": "e5c438f18d0e7fde",
+    "notes": "15 pages in many languages; pages 1-2 hold the English table (Kostal, GoodWe, Solis, Fronius), later pages repeat it. HVB '/' for Symo GEN24 Plus and Primo GEN24 Plus.",
+    "proof": {
+      "shape": "battery_header_words",
+      "inverter_cols": [
+        0,
+        1
+      ],
+      "model_anywhere": true,
+      "brand_on_page": true,
+      "pages": [
+        1,
+        2
+      ],
+      "header_pages": {
+        "1": 1,
+        "2": 1
+      },
+      "families": {
+        "HVB": "HVB",
+        "HVM": "HVM+",
+        "HVS": "HVS+"
+      },
+      "no_signs": [
+        "/",
+        "n/a"
+      ],
+      "no_signs_note": "'/' in a module cell and 'n/a' in a firmware cell: not explained in the paper",
+      "marks": "'*' after a model name (Solis*, ET (15-30kW)*, Verto ... Plus*): explained in the notes under the tables on pages 1 and 2",
+      "pages_note": "pages 1 and 2 hold the English table; pages 5, 9 and 13 repeat it in other languages"
+    }
+  }
+}

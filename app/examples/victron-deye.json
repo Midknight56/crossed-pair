@@ -1,0 +1,367 @@
+{
+ "door": "public",
+ "mode": "live",
+ "answer": {
+  "confirmed": {
+   "ref": {
+    "page": 1,
+    "row": 7,
+    "doc": "deye-0002",
+    "table": 0
+   },
+   "printed": "All the Low voltage inverter series",
+   "typed": "MultiPlus-II 48/5000",
+   "kind": "words",
+   "picture": "rows/deye-0002/p1-t0-r7.png"
+  },
+  "setting": "Battery Setup: 0",
+  "evidence": [
+   {
+    "doc": "deye-0002",
+    "page": 1,
+    "quote": "Victron | All the Low voltage inverter series | CAN | 0",
+    "checked": true,
+    "by": "code"
+   }
+  ],
+  "calls": [
+   {
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "tokens_in": 7273,
+    "tokens_cached": 0,
+    "tokens_out": 6518,
+    "seconds": 15.274,
+    "dollars": 0.0080481,
+    "priced": true
+   }
+  ],
+  "lists": [
+   "victron-wiki",
+   "deye-0133",
+   "deye-0002"
+  ],
+  "meta": {
+   "victron-wiki": {
+    "title": "Battery Compatibility (batteries known to have been tested)",
+    "date": "undated web page, read 2026-12-20"
+   },
+   "deye-0133": {
+    "title": "Approved Battery list (Deye inverters, batteries of other brands)",
+    "date": "2026-12-02"
+   },
+   "deye-0002": {
+    "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+    "date": "2025-05-07"
+   }
+  },
+  "proof": {
+   "kind": "yes",
+   "doc": "deye-0002",
+   "page": 1,
+   "row": "Victron | All the Low voltage inverter series | CAN | 0",
+   "cell": "CAN",
+   "why": ""
+  },
+  "row_view": {
+   "picture": "/cuts/row2-deye-0002-2ce394e3d9.png",
+   "letter_px": 20.9,
+   "picture_parts": [
+    "/cuts/row2-deye-0002-2ce394e3d9-part1.png",
+    "/cuts/row2-deye-0002-2ce394e3d9-part2.png"
+   ],
+   "printed": "All the Low voltage inverter series",
+   "typed": "MultiPlus-II 48/5000",
+   "cell_printed": "All the Low voltage inverter series",
+   "item": "All the Low voltage inverter series",
+   "printed_marks": [],
+   "typed_marks": [],
+   "list": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+   "date": "2025-05-07",
+   "page": 1,
+   "cells": [
+    [
+     "Brand",
+     "Victron"
+    ],
+    [
+     "Model",
+     "All the Low voltage inverter series"
+    ],
+    [
+     "RS485 or CAN",
+     "CAN"
+    ],
+    [
+     "Battery Setup",
+     "0"
+    ]
+   ],
+   "battery_words": "The row prints CAN for SE-G5.1 Pro-B, and Battery Setup: 0.",
+   "notes": []
+  },
+  "verdict": "on_list",
+  "reason": "the row you confirmed names this battery (code check)",
+  "notes_reason": "the list has no notes for single pairs",
+  "cable": {
+   "a_port": {
+    "doc": "victron-ve-can-bms-cable",
+    "page": 1,
+    "name": "Victron VE.Can side",
+    "pins": {
+     "3": "GND",
+     "8": "CAN-L",
+     "7": "CAN-H"
+    },
+    "use": "communicate with the inverter",
+    "tell_apart": "Type A"
+   },
+   "b_port": {
+    "doc": "deye-se-g5.1-pro-b",
+    "page": 10,
+    "name": "PCS Port",
+    "pins": {
+     "1": "485-B",
+     "2": "485-A",
+     "3": "–",
+     "4": "CANH",
+     "5": "CANL",
+     "6": "–",
+     "7": "485-A",
+     "8": "485-B"
+    },
+    "use": "inverter communication terminal",
+    "tell_apart": ""
+   },
+   "wires_answer": "map",
+   "wires": [
+    {
+     "signal": "CANH",
+     "a_pin": 7,
+     "b_pin": 4,
+     "a_label": "CAN-H",
+     "b_label": "CANH"
+    },
+    {
+     "signal": "CANL",
+     "a_pin": 8,
+     "b_pin": 5,
+     "a_label": "CAN-L",
+     "b_label": "CANL"
+    }
+   ],
+   "must_not": [
+    {
+     "side": "b",
+     "pins": [
+      3,
+      6
+     ],
+     "why": "Pin marked as empty/dash in PCS Port definition",
+     "doc": "deye-se-g5.1-pro-b",
+     "page": 10
+    }
+   ],
+   "settings": [
+    {
+     "box": "battery",
+     "setting": "PCS port: CAN protocol (baud rate: 500kbps)",
+     "doc": "deye-se-g5.1-pro-b",
+     "page": 10,
+     "for_this_pair": false,
+     "note": "It does not name this inverter."
+    }
+   ],
+   "notes": "Wires map Victron VE.Can CAN-H/L to Deye PCS Port CANH/L. Deye PCS port is designated for inverter communication.",
+   "downgraded": [],
+   "left_out": [],
+   "calls": [
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "tokens_in": 7273,
+     "tokens_cached": 0,
+     "tokens_out": 6518,
+     "seconds": 15.274,
+     "dollars": 0.0080481,
+     "priced": true
+    }
+   ],
+   "raw_text": "{\n  \"a_ports\": [\n    {\n      \"doc\": \"victron-ve-can-bms-cable\",\n      \"page\": 1,\n      \"name\": \"Victron VE.Can side\",\n      \"use\": \"communicate with the inverter\",\n      \"tell_apart\": \"Type A\",\n      \"pins\": {\n        \"3\": \"GND\",\n        \"8\": \"CAN-L\",\n        \"7\": \"CAN-H\"\n      }\n    },\n    {\n      \"doc\": \"victron-ve-can-bms-cable\",\n      \"page\": 1,\n      \"name\": \"Victron VE.Can side\",\n      \"use\": \"communicate with the inverter\",\n      \"tell_apart\": \"Type B\",\n      \"pins\": {\n        \"3\": \"GND\",\n        \"8\": \"CAN-L\",\n        \"7\": \"CAN-H\"\n      }\n    }\n  ],\n  \"b_ports\": [\n    {\n      \"doc\": \"deye-se-g5.1-pro-b\",\n      \"page\": 10,\n      \"name\": \"PCS Port\",\n      \"use\": \"inverter communication terminal\",\n      \"tell_apart\": \"\",\n      \"pins\": {\n        \"1\": \"485-B\",\n        \"2\": \"485-A\",\n        \"3\": \"–\",\n        \"4\": \"CANH\",\n        \"5\": \"CANL\",\n        \"6\": \"–\",\n        \"7\": \"485-A\",\n        \"8\": \"485-B\"\n      }\n    }\n  ],\n  \"wires_answer\": \"map\",\n  \"wires\": [\n    {\n      \"signal\": \"CAN-H\",\n      \"a_pin\": 7,\n      \"b_pin\": 4\n    },\n    {\n      \"signal\": \"CAN-L\",\n      \"a_pin\": 8,\n      \"b_pin\": 5\n    }\n  ],\n  \"must_not\": [\n    {\n      \"side\": \"b\",\n      \"pins\": [\n        3,\n        6\n      ],\n      \"why\": \"Pin marked as empty/dash in PCS Port definition\",\n      \"doc\": \"deye-se-g5.1-pro-b\",\n      \"page\": 10\n    }\n  ],\n  \"settings\": [\n    {\n      \"box\": \"battery\",\n      \"setting\": \"PCS port: CAN protocol (baud rate: 500kbps)\",\n      \"doc\": \"deye-se-g5.1-pro-b\",\n      \"page\": 10\n    }\n  ],\n  \"notes\": \"Wires map Victron VE.Can CAN-H/L to Deye PCS Port CANH/L. Deye PCS port is designated for inverter communication.\"\n}",
+   "pages_sent": {
+    "victron-ve-can-bms-cable": [
+     1
+    ],
+    "deye-se-g5.1-pro-b": [
+     10,
+     9,
+     26,
+     11
+    ]
+   },
+   "witness": {
+    "a": "text",
+    "b": "ocr"
+   },
+   "manuals": {
+    "a": "victron-ve-can-bms-cable",
+    "b": "deye-se-g5.1-pro-b"
+   }
+  },
+  "cable_view": {
+   "kind": "map",
+   "heading": "The cable from the two manuals",
+   "a": {
+    "side": "Inverter",
+    "port": "Victron VE.Can side",
+    "doc": "Victron Energy VE.Can to CAN-bus BMS cables manual",
+    "page": 2,
+    "pins": {
+     "3": "GND",
+     "7": "CAN-H",
+     "8": "CAN-L"
+    }
+   },
+   "b": {
+    "side": "Battery",
+    "port": "PCS Port",
+    "doc": "Deye SE-G5.1 Pro-B manual",
+    "page": 10,
+    "pins": {
+     "1": "485-B",
+     "2": "485-A",
+     "4": "CAN-H",
+     "5": "CAN-L",
+     "7": "485-A",
+     "8": "485-B"
+    }
+   },
+   "wires": [
+    {
+     "signal": "CAN high",
+     "a": 7,
+     "b": 4
+    },
+    {
+     "signal": "CAN low",
+     "a": 8,
+     "b": 5
+    }
+   ],
+   "papers": [
+    {
+     "title": "Inverter: what its paper prints",
+     "picture": "/cuts/victron-ve-can-bms-cable-print-p2-c14f95abf4.png",
+     "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, printed copy, page 2",
+     "used": [
+      7,
+      8
+     ],
+     "link": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable",
+     "rows": [
+      [
+       3,
+       "GND"
+      ],
+      [
+       7,
+       "CAN-H"
+      ],
+      [
+       8,
+       "CAN-L"
+      ]
+     ]
+    },
+    {
+     "title": "Battery: what its paper prints",
+     "picture": "/cuts/deye-se-g5.1-pro-b-p10-f94188c2f1.png",
+     "source": "Deye SE-G5.1 Pro-B manual, page 10",
+     "used": [
+      4,
+      5
+     ],
+     "link": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf#page=10",
+     "rows": [
+      [
+       1,
+       "485-B"
+      ],
+      [
+       2,
+       "485-A"
+      ],
+      [
+       4,
+       "CANH"
+      ],
+      [
+       5,
+       "CANL"
+      ],
+      [
+       7,
+       "485-A"
+      ],
+      [
+       8,
+       "485-B"
+      ]
+     ]
+    }
+   ],
+   "leave_empty": [
+    {
+     "side": "Inverter",
+     "pins": [
+      3
+     ],
+     "why": "Inverter pin 3: the paper prints GND. We draw a ground wire only when both papers name a CAN ground.",
+     "page": 2
+    },
+    {
+     "side": "Battery",
+     "pins": [
+      1,
+      8,
+      2,
+      7
+     ],
+     "why": "Battery pins 1, 8: the paper prints 485-B. Pins 2, 7: 485-A.",
+     "page": 10
+    }
+   ],
+   "settings": [
+    {
+     "setting": "PCS port: CAN protocol (baud rate: 500kbps)",
+     "source": "Deye SE-G5.1 Pro-B manual, page 9",
+     "link": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf#page=9",
+     "for_this_pair": false,
+     "note": "It does not name this inverter."
+    }
+   ],
+   "notes": "Wires map Victron VE.Can CAN-H/L to Deye PCS Port CANH/L. Deye PCS port is designated for inverter communication.",
+   "goes_into": {
+    "text": "This cable goes into the Victron GX device (its VE.Can or BMS-Can port), not into the MultiPlus-II 48/5000 itself.",
+    "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, printed copy, page 1",
+    "link": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable"
+   },
+   "pin_one": "Pin 1: hold each plug with its clip away from you and its cable down. Pin 1 is on the left.",
+   "check": "Check these pins against the two makers' pages before the plug goes in.",
+   "summary": "Both manuals print their pins. The cable comes from them.",
+   "caption": "CAN high: pin 7 to pin 4, CAN low: pin 8 to pin 5. Empty slots stay empty."
+  },
+  "cable_source": "the real answer of version 5, read once on 28 Dec 2026 (tools/save_example.py)"
+ },
+ "dollars": 0.0,
+ "state": "answer",
+ "example": true,
+ "ask": {
+  "inverter": {
+   "brand": "Victron Energy",
+   "model": "MultiPlus-II 48/5000"
+  },
+  "battery": {
+   "brand": "Deye",
+   "model": "SE-G5.1 Pro-B"
+  }
+ }
+}

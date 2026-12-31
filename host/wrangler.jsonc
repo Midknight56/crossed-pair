@@ -1,0 +1,20 @@
+// The host program of Crossed Pair. Built into dist/host by tools/build_host.py. No deploy from here.
+{
+  "name": "crossedpair",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["python_workers"],
+  // the page is a web file. The page pictures the AI reads are static files under /_p/, but "/_p" and "/_p/*" run
+  // the Worker first, and it answers 404 for every spelling of /_p (host/paths.py); only the program reads them,
+  // through the ASSETS binding. Their names are the sha256 of their bytes. Papers, cuts and row pictures stay private
+  "assets": {"directory": "./public", "binding": "ASSETS", "not_found_handling": "none",
+             "run_worker_first": ["/api/*", "/cuts/*", "/rows/*", "/selftest", "/_p", "/_p/*", "/_P", "/_P/*"]},
+  // no address of its own: the page and its address are the Pages project (host/pages)
+  "workers_dev": false, "preview_urls": false,
+  "durable_objects": {"bindings": [{"name": "PAIR", "class_name": "PairEngine"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["PairEngine"]}],
+  // live AI for the judge code only until this day (host/flow.py door_days); a missing or wrong value keeps 2027-03-11
+  "vars": {"PUBLIC_FIRST_DAY": "2027-03-11"},
+  "rules": [{"type": "Data", "globs": ["**/*.bin", "**/*.png", "**/*.pdf", "**/*.PDF", "**/*.gz", "**/*.webp"], "fallthrough": true},
+            {"type": "Text", "globs": ["**/*.json", "**/*.txt"], "fallthrough": true}]
+}

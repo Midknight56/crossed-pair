@@ -1,0 +1,131 @@
+{
+ "checked": "2026-12-30",
+ "links": {
+  "deye-se-g10.2": {
+   "url": "https://wmzogdtkqfcuckrjxckl.supabase.co/storage/v1/object/public/products/manuals/wtuw5lf1vlqv8f3vssoko6kvwsb0wqorazgengqh-1766318213663.pdf",
+   "pdf": true
+  },
+  "felicity-ivem-lv": {
+   "url": "https://cdn.autosolar.co/pdf/manual-de-usuario-ivem5048-lv-felicity-solar.pdf",
+   "pdf": true
+  },
+  "felicity-ivem6048-ii-fr": {
+   "url": "https://doc.felicitysolar.com/Manual-lang/2.FR/FR-Manual_IVEM6048-II%20Guide%20utilisateur%20-%20Fran%C3%A7ais.pdf",
+   "pdf": true
+  },
+  "deye-sun-3-6k-sg04lp1-eu-2024": {
+   "url": "https://pl.deyeinverter.com/deyeinverter/2024/08/13/rand/6698/instructions_sun-3-6k-sg04lp1-eu_240813_en.pdf",
+   "pdf": true
+  },
+  "pylontech-us3000c-ul": {
+   "url": "https://cdn.shopify.com/s/files/1/0497/4749/3026/files/US3000C_Manual_UL-Volts-Energies.pdf",
+   "pdf": true
+  },
+  "deye-se-g5.1-pro-b": {
+   "url": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf",
+   "pdf": true
+  },
+  "victron-ve-can-bms-cable": {
+   "url": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable",
+   "pdf": false
+  },
+  "victron-gx-manual": {
+   "url": "https://www.victronenergy.com/upload/documents/Cerbo_GX/140558-Ekrano_GX__Venus_GX__Cerbo_GX__Cerbo-S_GX_Manual-pdf-en.pdf",
+   "pdf": true
+  },
+  "byd-lvs-bmu-1.2": {
+   "url": "https://site.bydbatterybox.com/uploads/downloads/240220_BYD%20Battery-Box%20Premium%20LV%20BMU%20Instruction%20Manual%20V1.2-65e181e151fcd.pdf",
+   "pdf": true
+  },
+  "pytes-48100r-te-plus": {
+   "url": "https://www.offgridtec.com/media/product_attachements/Pytes_48100R-TE+_UserManual.pdf",
+   "pdf": true
+  },
+  "pytes-e-box-48100r-v1.4": {
+   "url": "https://victronenergy.com/live/_media/battery_compatibility:pytes_ebox_manual.pdf",
+   "pdf": true
+  },
+  "weco-5k3-xp": {
+   "url": "https://cdn.shopify.com/s/files/1/0074/2742/4319/files/WeCo-5K3-XP-Dual-LV-HV-Lithium-Module-5.3kWh-Installation-and-User-Manual.pdf",
+   "pdf": true
+  },
+  "growatt-spf-3500-5000-es": {
+   "url": "https://growatt.tech/wp-content/uploads/2023/02/SPF-3500-5000-ES-User-Manual-EN-202109.pdf",
+   "pdf": true
+  },
+  "deka-dd5300": {
+   "url": "https://pelican-pineapple-22e3.squarespace.com/s/Deka-Duration-DD5300-IO-Manual-11-3-21.pdf",
+   "pdf": true
+  },
+  "solis-s6-eh2p-lv": {
+   "url": "https://solaronline.ca/wp-content/uploads/2025/11/Solis_S6-EH2P9.6-16kW_Hybrid-Storage-Inverter_Install-Manual1.pdf",
+   "pdf": true
+  },
+  "discover-helios": {
+   "url": "https://ussolarsupplier.com/cdn/shop/files/805-0090-helios-ess-manual.pdf",
+   "pdf": true
+  },
+  "solark-12k-2p-n": {
+   "url": "https://cdn.shopify.com/s/files/1/0782/2077/files/12K-2P-N_Manual.pdf",
+   "pdf": true
+  },
+  "renon-xcellent-plus": {
+   "url": "https://practicalpreppers.com/wp-content/uploads/2026/02/Xcellent_Plus-US_User_Manual.pdf",
+   "pdf": true
+  },
+  "sma-sunny-island-6.0h": {
+   "url": "https://cdn.shopify.com/s/files/1/0017/8847/7489/files/SUNNY-ISLAND-4.4M-6.0H-8.0H-Operating-Manual.pdf",
+   "pdf": true
+  },
+  "uz-l051100-a": {
+   "url": "https://cdn.shopify.com/s/files/1/0347/8876/9932/files/UZ_Energy_Limited__L051100-A_Manual.pdf",
+   "pdf": true
+  },
+  "luxpower-sna-3-6k": {
+   "url": "https://luxpowertek.com/wp-content/uploads/2025/10/SNA-3-6K-User-Manual-25.10.22.pdf",
+   "pdf": true
+  },
+  "homegrid-stackd": {
+   "url": "https://ressupply.com/documents/homegrid/Stackd_Series_Installation_Manual.pdf",
+   "pdf": true
+  }
+ },
+ "lists": {
+  "deye-0133": {
+   "url": "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf",
+   "pdf": true
+  },
+  "deye-0002": {
+   "url": "https://solarcamp24.de/mediafiles/Sonstiges/Deye%20Approved%20Inverter%20list%20(DY-LV48-0002)%20%C3%98h9M%20h20250507.docx.pdf",
+   "pdf": true
+  },
+  "pylontech-2.38": {
+   "url": "https://www.memodo.de/mwdownloads/dc1993ea00d950af882b38f95c81fa2d",
+   "pdf": true
+  },
+  "solax-2026-11-26": {
+   "url": "https://www.solaxpower.com/uploads/file/third-party-compatibility-letter-for-low-voltage-energy-storage-inverters-en.pdf",
+   "pdf": true
+  },
+  "dyness-2026-07-15": {
+   "url": "https://www.inverter-warehouse.co.za/cdn/shop/files/Dyness_-_Compatible_Inverter_List_20260715.pdf",
+   "pdf": true
+  },
+  "dyness-2024-02-22": {
+   "url": "https://enertik.com/wp-content/uploads/sites/3/documentos/folletos/dyness-compatible-list-lv-.pdf",
+   "pdf": true
+  },
+  "victron-wiki": {
+   "url": "https://www.victronenergy.com/live/battery_compatibility:start",
+   "pdf": false
+  },
+  "byd-lvs-1.11": {
+   "url": "https://www.memodo.de/mwdownloads/9371cae9cf3f51bfa4177e7774390090",
+   "pdf": true
+  },
+  "byd-hvb-1.6": {
+   "url": "https://res.cloudinary.com/gpceurope/image/upload/v1774342773/fpxpqlphkimyfn9xgtkz.pdf",
+   "pdf": true
+  }
+ }
+}

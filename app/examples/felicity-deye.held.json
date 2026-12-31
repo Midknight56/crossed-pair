@@ -1,0 +1,182 @@
+{
+ "door": "public",
+ "mode": "live",
+ "answer": {
+  "verdict": "no_list",
+  "text": "No list we have names this pair.",
+  "caveat": "No maker says that these two will talk. The cable is only the first step.",
+  "evidence": [],
+  "setting": null,
+  "calls": [
+   {
+    "dollars": 0.0
+   }
+  ],
+  "lists": [
+   "deye-0133",
+   "deye-0002"
+  ],
+  "meta": {
+   "deye-0133": {
+    "title": "Approved Battery list (Deye inverters, batteries of other brands)",
+    "date": "2026-12-02"
+   },
+   "deye-0002": {
+    "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+    "date": "2025-05-07"
+   }
+  },
+  "cable": {
+   "a_port": null,
+   "b_port": {
+    "doc": "deye-se-g10.2",
+    "page": 21,
+    "name": "PCS Port",
+    "pins": {
+     "1": "485-B",
+     "2": "485-A",
+     "3": "-",
+     "4": "CANH",
+     "5": "CANL",
+     "6": "CAN",
+     "7": "485-A",
+     "8": "485-B"
+    },
+    "use": "Inverter communication terminal",
+    "tell_apart": ""
+   },
+   "wires_answer": "papers_silent",
+   "wires": null,
+   "must_not": [],
+   "settings": [
+    {
+     "box": "inverter",
+     "setting": "Configure battery type to 'Lib' in LCD setting No. 08",
+     "doc": "felicity-ivem-lv",
+     "page": 16,
+     "for_this_pair": false,
+     "note": "It does not name this battery."
+    }
+   ],
+   "notes": "Side a (Felicity) BMS port pinout is not present in the provided pages. Side b (Deye) PCS port pinout is present. Cannot generate wire map without inverter pin definitions.",
+   "downgraded": [],
+   "left_out": [],
+   "calls": [
+    {
+     "dollars": 0.0
+    }
+   ],
+   "raw_text": "{\n  \"a_ports\": [],\n  \"b_ports\": [\n    {\n      \"doc\": \"deye-se-g10.2\",\n      \"page\": 21,\n      \"name\": \"PCS Port\",\n      \"use\": \"Inverter communication terminal\",\n      \"tell_apart\": \"\",\n      \"pins\": {\n        \"1\": \"485-B\",\n        \"2\": \"485-A\",\n        \"3\": \"-\",\n        \"4\": \"CANH\",\n        \"5\": \"CANL\",\n        \"6\": \"CAN\",\n        \"7\": \"485-A\",\n        \"8\": \"485-B\"\n      }\n    },\n    {\n      \"doc\": \"deye-se-g10.2\",\n      \"page\": 21,\n      \"name\": \"IN Port\",\n      \"use\": \"Parallel communication terminal\",\n      \"tell_apart\": \"\",\n      \"pins\": {\n        \"1\": \"CANL\",\n        \"2\": \"CANH\",\n        \"3\": \"DI+\",\n        \"4\": \"DI-\",\n        \"5\": \"DI-\",\n        \"6\": \"DI+\",\n        \"7\": \"CANH\",\n        \"8\": \"CANL\"\n      }\n    },\n    {\n      \"doc\": \"deye-se-g10.2\",\n      \"page\": 22,\n      \"name\": \"Out Port\",\n      \"use\": \"Parallel Communication Terminal\",\n      \"tell_apart\": \"\",\n      \"pins\": {\n        \"1\": \"CANL\",\n        \"2\": \"CANH\",\n        \"3\": \"DO+\",\n        \"4\": \"DO-\",\n        \"5\": \"DO-\",\n        \"6\": \"DO+\",\n        \"7\": \"CANH\",\n        \"8\": \"CANL\"\n      }\n    }\n  ],\n  \"wires_answer\": \"papers_silent\",\n  \"wires\": null,\n  \"must_not\": [],\n  \"settings\": [\n    {\n      \"box\": \"inverter\",\n      \"setting\": \"Configure battery type to 'Lib' in LCD setting No. 08\",\n      \"doc\": \"felicity-ivem-lv\",\n      \"page\": 16\n    }\n  ],\n  \"notes\": \"Side a (Felicity) BMS port pinout is not present in the provided pages. Side b (Deye) PCS port pinout is present. Cannot generate wire map without inverter pin definitions.\"\n}",
+   "pages_sent": {
+    "felicity-ivem-lv": [
+     16,
+     11,
+     13,
+     6
+    ],
+    "deye-se-g10.2": [
+     21,
+     6,
+     22,
+     9
+    ]
+   },
+   "manuals": {
+    "a": "felicity-ivem-lv",
+    "b": "deye-se-g10.2"
+   }
+  },
+  "cable_view": {
+   "kind": "silent",
+   "heading": "What the two manuals print",
+   "a": {
+    "side": "Inverter",
+    "port": "",
+    "doc": "Felicity Solar IVEM-LV series manual (IVEM3024-LV, IVEM3048-LV, IVEM5048-LV)",
+    "page": null,
+    "pins": {}
+   },
+   "b": {
+    "side": "Battery",
+    "port": "PCS Port",
+    "doc": "Deye SE-G10.2 manual",
+    "page": 21,
+    "pins": {
+     "1": "485-B",
+     "2": "485-A",
+     "4": "CAN-H",
+     "5": "CAN-L",
+     "7": "485-A",
+     "8": "485-B"
+    }
+   },
+   "wires": [],
+   "papers": [
+    {
+     "title": "Battery: what its paper prints",
+     "picture": "/cuts/deye-se-g10.2-p21-a87acc51c6.png",
+     "source": "Deye SE-G10.2 manual, page 21",
+     "used": [],
+     "link": "https://wmzogdtkqfcuckrjxckl.supabase.co/storage/v1/object/public/products/manuals/wtuw5lf1vlqv8f3vssoko6kvwsb0wqorazgengqh-1766318213663.pdf#page=21",
+     "rows": [
+      [
+       1,
+       "485-B"
+      ],
+      [
+       2,
+       "485-A"
+      ],
+      [
+       4,
+       "CANH"
+      ],
+      [
+       5,
+       "CANL"
+      ],
+      [
+       7,
+       "485-A"
+      ],
+      [
+       8,
+       "485-B"
+      ]
+     ]
+    }
+   ],
+   "leave_empty": [],
+   "settings": [
+    {
+     "setting": "Configure battery type to 'Lib' in LCD setting No. 08",
+     "source": "Felicity Solar IVEM-LV series manual (IVEM3024-LV, IVEM3048-LV, IVEM5048-LV), page 16",
+     "link": "https://cdn.autosolar.co/pdf/manual-de-usuario-ivem5048-lv-felicity-solar.pdf#page=16",
+     "for_this_pair": false,
+     "note": "It does not name this battery."
+    }
+   ],
+   "notes": "Side a (Felicity) BMS port pinout is not present in the provided pages. Side b (Deye) PCS port pinout is present. Cannot generate wire map without inverter pin definitions.",
+   "summary": "The battery's manual prints its pins. The inverter's manual we hold prints no pins for its port, so we draw no wire.",
+   "caption": "No wire: the inverter's pins are not printed.",
+   "noport": "The inverter's manual we hold prints no pin table for this port.",
+   "ask_maker": {
+    "title": "Ask the maker of the inverter",
+    "line": "Please send me the pin table of the BMS port of the IVEM5048-LV."
+   }
+  }
+ },
+ "dollars": 0.0,
+ "state": "answer",
+ "example": true,
+ "ask": {
+  "inverter": {
+   "brand": "Felicity Solar",
+   "model": "IVEM5048-LV"
+  },
+  "battery": {
+   "brand": "Deye",
+   "model": "SE-G10.2"
+  }
+ }
+}

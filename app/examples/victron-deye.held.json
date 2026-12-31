@@ -1,0 +1,155 @@
+{
+ "door": "public",
+ "mode": "live",
+ "answer": {
+  "confirmed": {
+   "ref": {
+    "page": 1,
+    "row": 7,
+    "doc": "deye-0002",
+    "table": 0
+   },
+   "printed": "All the Low voltage inverter series",
+   "typed": "MultiPlus-II 48/5000",
+   "kind": "words",
+   "picture": "rows/deye-0002/p1-t0-r7.png"
+  },
+  "setting": "Battery Setup: 0",
+  "evidence": [
+   {
+    "doc": "deye-0002",
+    "page": 1,
+    "quote": "Victron | All the Low voltage inverter series | CAN | 0",
+    "checked": true,
+    "by": "code"
+   }
+  ],
+  "calls": [
+   {
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "tokens_in": 7273,
+    "tokens_cached": 0,
+    "tokens_out": 6518,
+    "seconds": 15.274,
+    "dollars": 0.0080481,
+    "priced": true
+   }
+  ],
+  "lists": [
+   "victron-wiki",
+   "deye-0133",
+   "deye-0002"
+  ],
+  "meta": {
+   "victron-wiki": {
+    "title": "Battery Compatibility (batteries known to have been tested)",
+    "date": "undated web page, read 2026-12-20"
+   },
+   "deye-0133": {
+    "title": "Approved Battery list (Deye inverters, batteries of other brands)",
+    "date": "2026-12-02"
+   },
+   "deye-0002": {
+    "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+    "date": "2025-05-07"
+   }
+  },
+  "proof": {
+   "kind": "yes",
+   "doc": "deye-0002",
+   "page": 1,
+   "row": "Victron | All the Low voltage inverter series | CAN | 0",
+   "cell": "CAN",
+   "why": ""
+  },
+  "row_view": {
+   "picture": "/cuts/row2-deye-0002-2ce394e3d9.png",
+   "letter_px": 20.9,
+   "picture_parts": [
+    "/cuts/row2-deye-0002-2ce394e3d9-part1.png",
+    "/cuts/row2-deye-0002-2ce394e3d9-part2.png"
+   ],
+   "printed": "All the Low voltage inverter series",
+   "typed": "MultiPlus-II 48/5000",
+   "cell_printed": "All the Low voltage inverter series",
+   "item": "All the Low voltage inverter series",
+   "printed_marks": [],
+   "typed_marks": [],
+   "list": "Compatible Inverter list (Deye batteries, inverters of other brands)",
+   "date": "2025-05-07",
+   "page": 1,
+   "cells": [
+    [
+     "Brand",
+     "Victron"
+    ],
+    [
+     "Model",
+     "All the Low voltage inverter series"
+    ],
+    [
+     "RS485 or CAN",
+     "CAN"
+    ],
+    [
+     "Battery Setup",
+     "0"
+    ]
+   ],
+   "battery_words": "The row prints CAN for SE-G5.1 Pro-B, and Battery Setup: 0.",
+   "notes": []
+  },
+  "verdict": "on_list",
+  "reason": "the row you confirmed names this battery (code check)",
+  "notes_reason": "the list has no notes for single pairs",
+  "cable": {
+   "wires_answer": "held",
+   "calls": [
+    {
+     "model": "nvidia/Nemotron-3.5-Super-VL",
+     "tokens_in": 7273,
+     "tokens_cached": 0,
+     "tokens_out": 6518,
+     "seconds": 15.274,
+     "dollars": 0.0080481,
+     "priced": true
+    }
+   ]
+  },
+  "cable_view": {
+   "kind": "held",
+   "text": "We do not show cables yet. Our cable reader is still in its test. The two manuals print their pins here:",
+   "heading": "The cable from the two manuals",
+   "pages": [
+    {
+     "side": "Inverter",
+     "doc": "victron-ve-can-bms-cable",
+     "page": 1,
+     "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, page 1",
+     "link": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable"
+    },
+    {
+     "side": "Battery",
+     "doc": "deye-se-g5.1-pro-b",
+     "page": 10,
+     "source": "Deye SE-G5.1 Pro-B manual, page 10",
+     "link": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf#page=10"
+    }
+   ]
+  },
+  "cable_source": "the real answer of version 5, read once on 28 Dec 2026 (tools/save_example.py)"
+ },
+ "dollars": 0.0,
+ "state": "answer",
+ "example": true,
+ "ask": {
+  "inverter": {
+   "brand": "Victron Energy",
+   "model": "MultiPlus-II 48/5000"
+  },
+  "battery": {
+   "brand": "Deye",
+   "model": "SE-G5.1 Pro-B"
+  }
+ }
+}

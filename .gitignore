@@ -1,0 +1,34 @@
+# Other people's documents and raw data stay on disk, never in git.
+evidence/
+data/raw/
+# Secrets never live here.
+.env
+.env.*
+.dev.vars
+*.key.txt
+*.pem
+*.p8
+*.p12
+*.keystore
+# Big or built files
+*.mp4
+*.mov
+*.zip
+__pycache__/
+node_modules/
+dist/
+.venv/
+
+# Runs of the fake model are local only
+results/first-test/dry-*/
+
+# The live app's spend ledger lives on the server, not in git
+results/app-spend.jsonl
+results/witness/tesseract-words.json
+# Tesseract.js writes its language file here when it runs in Node (tools/tesseract_words.mjs); it comes again by itself
+tools/tesseract/eng.traineddata
+# pdf.js, Tesseract.js and the language file for the page, copied from tools/tesseract/node_modules by tools/vendor_web.py
+app/vendor/
+
+# Where the key files lie on this computer (tools/first_test.py _key_path); never in git
+.keys.json

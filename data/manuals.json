@@ -1,0 +1,402 @@
+{
+  "_about": "Public manuals read by hand on 2026-12-20. The PDFs stay in data/raw/manuals/ (git ignores them). pdf_page counts from 1 in the PDF file; printed is the number on the page itself.",
+  "deye-se-g10.2": {
+    "maker": "Deye",
+    "model": "SE-G10.2 (battery)",
+    "url": "https://wmzogdtkqfcuckrjxckl.supabase.co/storage/v1/object/public/products/manuals/wtuw5lf1vlqv8f3vssoko6kvwsb0wqorazgengqh-1766318213663.pdf",
+    "copy": "a seller's product page store, not Deye's own site",
+    "pdf_date": "2025-02-05 (PDF creation date)",
+    "pages": 29,
+    "sha256_16": "3199ea5d31a56cae",
+    "comm_pages": [
+      {
+        "pdf_page": 7,
+        "printed": "6",
+        "what": "PCS port: RJ45, CAN 500 kbps and RS-485 9600 bps (text)"
+      },
+      {
+        "pdf_page": 21,
+        "printed": "20",
+        "what": "PCS, IN and OUT port pin tables (picture, not text)"
+      }
+    ]
+  },
+  "felicity-ivem-lv": {
+    "maker": "Felicity Solar",
+    "model": "IVEM5048-LV family (inverter)",
+    "url": "https://cdn.autosolar.co/pdf/manual-de-usuario-ivem5048-lv-felicity-solar.pdf",
+    "copy": "a seller's copy (autosolar)",
+    "pdf_date": "2023-02-17 (PDF creation date)",
+    "pages": 20,
+    "sha256_16": "38242b99b2ec56c2",
+    "two_printed_pages_per_pdf_page": true,
+    "comm_pages": [
+      {
+        "pdf_page": 16,
+        "printed": "29",
+        "what": "Lithium Battery Communication: RJ45 cable from the inverter BMS port to the battery COMM port, setting 08 = Lib, the Li icon (picture)"
+      },
+      {
+        "pdf_page": 17,
+        "printed": "30",
+        "what": "the C icon shows when communication is built"
+      }
+    ],
+    "silent_on": "No pin table for the BMS port anywhere in this manual (all 20 PDF pages checked by eye and by text search on 2026-12-20)."
+  },
+  "felicity-ivem6048-ii-fr": {
+    "maker": "Felicity Solar",
+    "model": "IVEM6048-II (inverter, a sister model, not the IVEM5048-LV)",
+    "url": "https://doc.felicitysolar.com/Manual-lang/2.FR/FR-Manual_IVEM6048-II%20Guide%20utilisateur%20-%20Fran%C3%A7ais.pdf",
+    "copy": "maker's own site (French)",
+    "pdf_date": "2025-09-04 (PDF creation date)",
+    "pages": 25,
+    "sha256_16": "e59028d4b3f1e092",
+    "comm_pages": [
+      {
+        "pdf_page": 4,
+        "printed": "",
+        "what": "Le port de communication BMS supporte uniquement les batteries Felicitysolar"
+      },
+      {
+        "pdf_page": 19,
+        "printed": "33-34",
+        "what": "BMS port pin table: 1 NC, 2 NC, 3 CAN.L, 4 CAN.H, 5 RS485-B, 6 RS485-A, 7 NC, 8 NC"
+      }
+    ]
+  },
+  "deye-sun-3-6k-sg04lp1-eu-2024": {
+    "maker": "Deye",
+    "model": "SUN-3/3.6/5/6K-SG04LP1-EU (inverter)",
+    "url": "https://pl.deyeinverter.com/deyeinverter/2024/08/13/rand/6698/instructions_sun-3-6k-sg04lp1-eu_240813_en.pdf",
+    "copy": "maker's own site",
+    "pdf_date": "2024-08-13",
+    "pages": 57,
+    "sha256_16": "57786e4c22a83139",
+    "comm_pages": [
+      {
+        "pdf_page": 16,
+        "printed": "14",
+        "what": "RS485/CAN port is the battery communication port"
+      },
+      {
+        "pdf_page": 36,
+        "printed": "34",
+        "what": "Battery Setting: Batt Mode Lithium"
+      },
+      {
+        "pdf_page": 37,
+        "printed": "35",
+        "what": "Lithium Mode 00: 'This is BMS protocol. Please reference the document (Approved Battery)'"
+      },
+      {
+        "pdf_page": 53,
+        "printed": "51",
+        "what": "Appendix I: RJ45 pin table for BMS (table and a board picture)"
+      }
+    ],
+    "newer": "An SM2 manual of 2026-11-12 exists for the -SM2 models: https://www.deyeinverter.com/deyeinverter/2026/11/12/BManualSUN-3-6K-SG04LP1-EU-SM220261112en.pdf (sha256_16 4122b5c6e0c79ba1). Not used for the -EU model."
+  },
+  "pylontech-us3000c-ul": {
+    "maker": "Pylontech",
+    "model": "US3000C (battery), UL edition",
+    "url": "https://cdn.shopify.com/s/files/1/0497/4749/3026/files/US3000C_Manual_UL-Volts-Energies.pdf",
+    "copy": "a seller's copy",
+    "pdf_date": "2020-12-17 (PDF creation date)",
+    "pages": 44,
+    "sha256_16": "06850ee929820f6d",
+    "comm_pages": [
+      {
+        "pdf_page": 17,
+        "printed": "13",
+        "what": "DIP switch: Dip1 RS485 baud rate, Dip2 CAN terminal resistance, keep Dip2 at 0 in single group"
+      },
+      {
+        "pdf_page": 19,
+        "printed": "15",
+        "what": "CAN 500 kbps; RJ45 pin table: pins 1 to 3 shall be NULL; CAN port 4 CAN-H, 5 CAN-L, 6 CAN-GND, 7 and 8 NA"
+      },
+      {
+        "pdf_page": 37,
+        "printed": "33",
+        "what": "Trouble shooting: CAN pin, try CAN-H, L, GND only and no other pins to the inverter"
+      }
+    ]
+  },
+  "deye-se-g5.1-pro-b": {
+    "maker": "Deye",
+    "model": "SE-G5.1 Pro-B (battery), AU edition Issue 01",
+    "url": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf",
+    "copy": "maker's own site",
+    "pdf_date": "2025-09-17 (Issue 01)",
+    "pages": 38,
+    "sha256_16": "30a11e9e1e249c79",
+    "comm_pages": [
+      {
+        "pdf_page": 9,
+        "printed": "8",
+        "what": "PCS port: RJ45, CAN 500 kbps and RS-485 9600 bps (text)"
+      },
+      {
+        "pdf_page": 10,
+        "printed": "9",
+        "what": "2.4 Terminal definition: PCS, IN, OUT pin tables (picture)"
+      }
+    ]
+  },
+  "victron-ve-can-bms-cable": {
+    "maker": "Victron Energy",
+    "model": "VE.Can to CAN-bus BMS cables manual (GX device side)",
+    "url": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable",
+    "copy": "maker's own site (raw export)",
+    "pdf_date": "undated web page, read 2026-12-20",
+    "pages": 1,
+    "sha256_16": "c9938a409c62facd",
+    "comm_pages": [
+      {
+        "pdf_page": 1,
+        "printed": "section 2",
+        "what": "The battery side plugs into the VE.Can or BMS-Can port of a GX device"
+      },
+      {
+        "pdf_page": 1,
+        "printed": "section 3.1",
+        "what": "Type A pin-out: GND 3 to 6, CAN-L 8 to 5, CAN-H 7 to 4"
+      }
+    ]
+  },
+  "victron-gx-manual": {
+    "maker": "Victron Energy",
+    "model": "Cerbo GX, Ekrano GX, Venus GX (GX devices)",
+    "url": "https://www.victronenergy.com/upload/documents/Cerbo_GX/140558-Ekrano_GX__Venus_GX__Cerbo_GX__Cerbo-S_GX_Manual-pdf-en.pdf",
+    "copy": "maker's own site",
+    "date": "read 2026-12-25",
+    "pages": 264,
+    "sha256_16": "c1f3b0004f81a932",
+    "comm_pages": [
+      {
+        "pdf_page": 94,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "byd-lvs-bmu-1.2": {
+    "maker": "BYD",
+    "model": "Battery-Box Premium LV (LVS, LVL) BMU",
+    "url": "https://site.bydbatterybox.com/uploads/downloads/240220_BYD%20Battery-Box%20Premium%20LV%20BMU%20Instruction%20Manual%20V1.2-65e181e151fcd.pdf",
+    "copy": "maker's own site",
+    "date": "2024-02-20 (file name)",
+    "pages": 4,
+    "sha256_16": "2770d0e216b35ae0",
+    "comm_pages": [
+      {
+        "pdf_page": 2,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "pytes-48100r-te-plus": {
+    "maker": "Pytes",
+    "model": "E-BOX 48100R-TE+ (E-BOX Series)",
+    "url": "https://www.offgridtec.com/media/product_attachements/Pytes_48100R-TE+_UserManual.pdf",
+    "copy": "a seller's copy",
+    "date": "Apr 2025",
+    "pages": 17,
+    "sha256_16": "0264f476c21d607b",
+    "comm_pages": [
+      {
+        "pdf_page": 14,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "pytes-e-box-48100r-v1.4": {
+    "maker": "Pytes",
+    "model": "E-BOX 48100R, manual V1.4",
+    "url": "https://victronenergy.com/live/_media/battery_compatibility:pytes_ebox_manual.pdf",
+    "copy": "Pytes' manual kept on Victron's site",
+    "date": "2022-02-15 (PDF creation date)",
+    "pages": 24,
+    "sha256_16": "54576462d57c41d3",
+    "comm_pages": [
+      {
+        "pdf_page": 20,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "weco-5k3-xp": {
+    "maker": "WeCo",
+    "model": "5K3 XP",
+    "url": "https://cdn.shopify.com/s/files/1/0074/2742/4319/files/WeCo-5K3-XP-Dual-LV-HV-Lithium-Module-5.3kWh-Installation-and-User-Manual.pdf",
+    "copy": "a shop's copy",
+    "date": "read 2026-12-25",
+    "pages": 82,
+    "sha256_16": "38df136082610864",
+    "comm_pages": [
+      {
+        "pdf_page": 23,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "growatt-spf-3500-5000-es": {
+    "maker": "Growatt",
+    "model": "SPF 3500 ES, SPF 5000 ES",
+    "url": "https://growatt.tech/wp-content/uploads/2023/02/SPF-3500-5000-ES-User-Manual-EN-202109.pdf",
+    "copy": "a Growatt site",
+    "date": "2021-09",
+    "pages": 42,
+    "sha256_16": "6d0f7c5c307c0b57",
+    "comm_pages": [
+      {
+        "pdf_page": 8,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "deka-dd5300": {
+    "maker": "Deka",
+    "model": "Duration DD5300",
+    "url": "https://pelican-pineapple-22e3.squarespace.com/s/Deka-Duration-DD5300-IO-Manual-11-3-21.pdf",
+    "copy": "a hosted copy",
+    "date": "11-3-21 (file name)",
+    "pages": 96,
+    "sha256_16": "1f58f47c6d266bbf",
+    "comm_pages": [
+      {
+        "pdf_page": 25,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "solis-s6-eh2p-lv": {
+    "maker": "Solis",
+    "model": "S6-EH2P 9.6 to 16kW LV hybrid",
+    "url": "https://solaronline.ca/wp-content/uploads/2025/11/Solis_S6-EH2P9.6-16kW_Hybrid-Storage-Inverter_Install-Manual1.pdf",
+    "copy": "a seller's copy",
+    "date": "V1.6",
+    "pages": 80,
+    "sha256_16": "6a77e9169ba5cda6",
+    "comm_pages": [
+      {
+        "pdf_page": 51,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "discover-helios": {
+    "maker": "Discover",
+    "model": "HELIOS ESS",
+    "url": "https://ussolarsupplier.com/cdn/shop/files/805-0090-helios-ess-manual.pdf",
+    "copy": "a seller's copy",
+    "date": "Rev I",
+    "pages": 191,
+    "sha256_16": "1b0749ca3f681189",
+    "comm_pages": [
+      {
+        "pdf_page": 39,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "solark-12k-2p-n": {
+    "maker": "Sol-Ark",
+    "model": "12K-2P-N",
+    "url": "https://cdn.shopify.com/s/files/1/0782/2077/files/12K-2P-N_Manual.pdf",
+    "copy": "a shop's copy",
+    "date": "read 2026-12-25",
+    "pages": 64,
+    "sha256_16": "a6309d995ea95cdf",
+    "comm_pages": [
+      {
+        "pdf_page": 15,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "renon-xcellent-plus": {
+    "maker": "Renon",
+    "model": "Xcellent Plus (US)",
+    "url": "https://practicalpreppers.com/wp-content/uploads/2026/02/Xcellent_Plus-US_User_Manual.pdf",
+    "copy": "a seller's copy",
+    "date": "read 2026-12-25",
+    "pages": 56,
+    "sha256_16": "bd148451986ab60a",
+    "comm_pages": [
+      {
+        "pdf_page": 38,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      },
+      {
+        "pdf_page": 39,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "sma-sunny-island-6.0h": {
+    "maker": "SMA",
+    "model": "Sunny Island 4.4M, 6.0H, 8.0H",
+    "url": "https://cdn.shopify.com/s/files/1/0017/8847/7489/files/SUNNY-ISLAND-4.4M-6.0H-8.0H-Operating-Manual.pdf",
+    "copy": "a shop's copy (an older edition)",
+    "date": "read 2026-12-25",
+    "pages": 186,
+    "sha256_16": "f6617c4e892059cf",
+    "comm_pages": [],
+    "set": "cable test"
+  },
+  "uz-l051100-a": {
+    "maker": "UZ Energy",
+    "model": "L051100-A",
+    "url": "https://cdn.shopify.com/s/files/1/0347/8876/9932/files/UZ_Energy_Limited__L051100-A_Manual.pdf",
+    "copy": "a shop's copy",
+    "date": "read 2026-12-25",
+    "pages": 20,
+    "sha256_16": "b2cbcb8a5a540409",
+    "comm_pages": [
+      {
+        "pdf_page": 12,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "luxpower-sna-3-6k": {
+    "maker": "Luxpower",
+    "model": "SNA 3000 to 6000",
+    "url": "https://luxpowertek.com/wp-content/uploads/2025/10/SNA-3-6K-User-Manual-25.10.22.pdf",
+    "copy": "maker's own site",
+    "date": "2025-10-22",
+    "pages": 64,
+    "sha256_16": "2940d893c6a7013a",
+    "comm_pages": [
+      {
+        "pdf_page": 15,
+        "what": "pin table (cable test, docs/CABLE-TEST-BAR.md)"
+      }
+    ],
+    "set": "cable test"
+  },
+  "homegrid-stackd": {
+    "maker": "HomeGrid",
+    "model": "Stack'd series",
+    "url": "https://ressupply.com/documents/homegrid/Stackd_Series_Installation_Manual.pdf",
+    "copy": "a seller's copy",
+    "date": "v1.3",
+    "pages": 36,
+    "sha256_16": "9fc8eabb52bfbab3",
+    "comm_pages": [],
+    "set": "cable test"
+  }
+}

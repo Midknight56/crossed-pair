@@ -1,0 +1,7 @@
+python tools/label_room.py, 29 Dec 2026
+{
+ "shown": 468,
+ "cut": 0,
+ "names": [],
+ "first": []
+}

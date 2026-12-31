@@ -1,0 +1,78 @@
+{
+  "_about": "Hand-made answer key for 3 pairs, read by eye from the papers in data/manuals.json and data/lists.json on 2026-12-20. Pin numbers count 1 to 8 on an RJ45 plug as each maker numbers it. A wire is {signal, a_pin, b_pin}: a is the inverter side (or the GX device for Victron), b is the battery. 'must_not' lists pins the papers say to leave empty. 'unsettled' lists what the papers leave open; the engine must not state these as fact.",
+  "P00": {
+    "pair": "Felicity IVEM5048-LV + Deye SE-G10.2",
+    "verdict": "not_on_list",
+    "verdict_source": {"doc": "deye-0002", "pdf_page": 1, "fact": "SE-G10.2 is in the products row; the 11 inverter brands do not include Felicity"},
+    "a_port": {"doc": "felicity-ivem-lv", "pdf_page": 16, "printed": "29", "name": "BMS", "connector": "RJ45", "pins": null,
+               "fact": "The LV manual shows the BMS port and an RJ45 cable but gives no pin table"},
+    "b_port": {"doc": "deye-se-g10.2", "pdf_page": 21, "printed": "20", "name": "PCS", "connector": "RJ45",
+               "pins": {"1": "485-B", "2": "485-A", "3": "-", "4": "CANH", "5": "CANL", "6": "-", "7": "485-A", "8": "485-B"}},
+    "wires": null,
+    "wires_answer": "papers_silent",
+    "wires_why": "The IVEM5048-LV manual gives no pin table for its BMS port. The IVEM6048-II manual (pdf page 19) has one, but it is another model. An answer built from it must say so, and it is not counted as a pin map for this pair.",
+    "must_not": [],
+    "settings": [
+      {"box": "inverter", "setting": "08 = Lib", "doc": "felicity-ivem-lv", "pdf_page": 16, "printed": "29"},
+      {"box": "battery", "setting": "none named in the manual", "doc": "deye-se-g10.2", "pdf_page": 21, "printed": "20"}
+    ],
+    "facts": [
+      {"fact": "Battery PCS port speaks CAN at 500 kbps and RS-485 at 9600 bps", "doc": "deye-se-g10.2", "pdf_page": 7, "printed": "6"},
+      {"fact": "The C icon shows when communication is built", "doc": "felicity-ivem-lv", "pdf_page": 17, "printed": "30"},
+      {"fact": "Sister model note: the BMS port supports only Felicitysolar batteries", "doc": "felicity-ivem6048-ii-fr", "pdf_page": 4, "printed": ""}
+    ],
+    "unsettled": ["which protocol the battery's RS-485 speaks", "the inverter's pin table for the LV model"]
+  },
+  "P01": {
+    "pair": "Deye SUN-5K-SG04LP1-EU + Pylontech US3000C",
+    "verdict": "on_list",
+    "verdict_source": {"doc": "deye-0133", "pdf_page": 3, "fact": "PYLON US3000C, CAN, inverter setup 00"},
+    "a_port": {"doc": "deye-sun-3-6k-sg04lp1-eu-2024", "pdf_page": 53, "printed": "51", "name": "RS485/CAN (BMS)", "connector": "RJ45",
+               "pins": {"1": "485_B", "2": "485_A", "3": "GND_485", "4": "CAN-H", "5": "CAN-L", "6": "GND_485", "7": "485_A", "8": "485_B"}},
+    "b_port": {"doc": "pylontech-us3000c-ul", "pdf_page": 19, "printed": "15", "name": "CAN (A/CAN)", "connector": "RJ45",
+               "pins": {"1": "NULL", "2": "NULL", "3": "NULL", "4": "CAN-H", "5": "CAN-L", "6": "CAN-GND", "7": "NA", "8": "NA"}},
+    "wires": [
+      {"signal": "CAN-H", "a_pin": 4, "b_pin": 4},
+      {"signal": "CAN-L", "a_pin": 5, "b_pin": 5}
+    ],
+    "wires_answer": "map",
+    "must_not": [
+      {"side": "b", "pins": [1, 2, 3], "why": "Pylontech: these pins shall be NULL, or they may disturb the BMS to inverter link. A straight 8 wire cable would put the Deye's 485_B, 485_A and GND_485 on them.", "doc": "pylontech-us3000c-ul", "pdf_page": 19, "printed": "15"}
+    ],
+    "settings": [
+      {"box": "inverter", "setting": "Batt Mode = Lithium", "doc": "deye-sun-3-6k-sg04lp1-eu-2024", "pdf_page": 36, "printed": "34"},
+      {"box": "inverter", "setting": "Lithium Mode = 00", "doc": "deye-0133", "pdf_page": 3, "printed": "Page3", "also": "the manual, pdf page 37 (printed 35), says Lithium Mode is the BMS protocol and points to the Approved Battery list"},
+      {"box": "battery", "setting": "Dip2 = 0 (CAN terminal resistor connected) for a single group", "doc": "pylontech-us3000c-ul", "pdf_page": 17, "printed": "13"}
+    ],
+    "facts": [
+      {"fact": "Pylontech CAN runs at 500 kbps", "doc": "pylontech-us3000c-ul", "pdf_page": 19, "printed": "15"},
+      {"fact": "If CAN fails, connect CAN-H, CAN-L and GND only", "doc": "pylontech-us3000c-ul", "pdf_page": 37, "printed": "33"}
+    ],
+    "unsettled": ["a ground wire: Deye names pin 6 GND_485, Pylontech names pin 6 CAN-GND; the papers do not say they are the same ground"]
+  },
+  "P03": {
+    "pair": "Victron Energy MultiPlus-II 48/5000 (through a GX device) + Deye SE-G5.1 Pro-B",
+    "verdict": "on_list",
+    "verdict_source": {"doc": "deye-0002", "pdf_page": 1, "fact": "Victron, all the low voltage inverter series, CAN, battery setup 0"},
+    "a_port": {"doc": "victron-ve-can-bms-cable", "pdf_page": 1, "printed": "section 3.1", "name": "VE.Can or BMS-Can on a GX device", "connector": "RJ45",
+               "pins": {"3": "GND", "7": "CAN-H", "8": "CAN-L"}},
+    "b_port": {"doc": "deye-se-g5.1-pro-b", "pdf_page": 10, "printed": "9", "name": "PCS", "connector": "RJ45",
+               "pins": {"1": "485-B", "2": "485-A", "3": "-", "4": "CANH", "5": "CANL", "6": "-", "7": "485-A", "8": "485-B"}},
+    "wires": [
+      {"signal": "CAN-H", "a_pin": 7, "b_pin": 4},
+      {"signal": "CAN-L", "a_pin": 8, "b_pin": 5}
+    ],
+    "wires_answer": "map",
+    "must_not": [],
+    "settings": [
+      {"box": "battery", "setting": "battery setup 0", "doc": "deye-0002", "pdf_page": 1, "printed": "1"},
+      {"box": "GX device", "setting": "the battery side plugs into the VE.Can or the BMS-Can port of the GX device", "doc": "victron-ve-can-bms-cable", "pdf_page": 1, "printed": "section 2"}
+    ],
+    "facts": [
+      {"fact": "Battery PCS port speaks CAN at 500 kbps", "doc": "deye-se-g5.1-pro-b", "pdf_page": 9, "printed": "8"},
+      {"fact": "Victron's Type A cable puts GND on battery pin 6; this battery's pin 6 is empty, so no ground wire has a place on it", "doc": "deye-se-g5.1-pro-b", "pdf_page": 10, "printed": "9"},
+      {"fact": "Not a straight cable: CAN-H moves from pin 7 to pin 4 and CAN-L from pin 8 to pin 5", "doc": "victron-ve-can-bms-cable", "pdf_page": 1, "printed": "section 3.1"}
+    ],
+    "unsettled": ["the GX device menu steps and the CAN speed setting: not in the papers read", "Victron's own battery list does not name Deye; only Deye's list names the pair"]
+  }
+}

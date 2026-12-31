@@ -1,0 +1,7 @@
+// The Pages project that gives the short address. Built into dist/pages by tools/build_pages.py.
+{
+  "name": "crossedpair",
+  "pages_build_output_dir": "./site",
+  "compatibility_date": "2026-12-28",
+  "durable_objects": {"bindings": [{"name": "PAIR", "class_name": "PairEngine", "script_name": "crossedpair"}]}
+}
