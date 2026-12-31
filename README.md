@@ -56,11 +56,11 @@ Each value is read from its file by `python tools/check_readme.py`.
 | Saved wire maps wrong | 0 | [docs/test-log/137-wires.txt](docs/test-log/137-wires.txt) |
 | Pin name views checked | 468 | [docs/test-log/138-label-room.txt](docs/test-log/138-label-room.txt) |
 | Pin names cut or too close | 0 | [docs/test-log/138-label-room.txt](docs/test-log/138-label-room.txt) |
-| Host program size (MiB) | 19.62 | [results/host/size.json](results/host/size.json) |
+| Host program size (MiB) | 19.41 | [results/host/size.json](results/host/size.json) |
 
 ## The secret tests of the cable reader
 
-Each result file names the bar it ran against, written before the run. The bar file of version 1 is here ([docs/CABLE-TEST-BAR.md](docs/CABLE-TEST-BAR.md)). The later bar files and the git history are not, so a reader cannot check that order here. The rows were kept secret while we built the reader. Each set was run one time. After a run its rows are spent and become practice rows.
+Each result file names the bar it ran against, written before the run. The bar file of version 1 is here ([docs/CABLE-TEST-BAR.md](docs/CABLE-TEST-BAR.md)). The later bar files and the git history are not, so a reader cannot check that order here. The rows were kept secret while we built the reader. Each set was run one time. For the passing test you can check the right answers yourself: [docs/CABLE-SECRET-RESULT-5.md](docs/CABLE-SECRET-RESULT-5.md) lists the pins, the page and the maker's paper of all 15 cables. After a run its rows are spent and become practice rows.
 
 | Reader version | Cables | Wrong wires | Right | Passed | Result |
 | --- | --- | --- | --- | --- | --- |
