@@ -34,7 +34,13 @@ def find_rows(pair, list_ids):
     c = rows.candidates(pair, list_ids)
     # the pages go with every reply: a "no" to the last row also ends in "not on this list"
     return {"found_by": c["found_by"], "rows": c["rows"], "lists": list(list_ids),
-            "pages": {lid: pages_to_read(lid, pair) for lid in list_ids}, "meta": list_meta(list_ids)}
+            "pages": {lid: pages_to_read(lid, pair) for lid in list_ids}, "meta": list_meta(list_ids),
+            "brand_on": [lid for lid in list_ids if brand_printed(lid, pair)]}
+
+
+def brand_printed(doc_id, pair):
+    """Whether a page of this list prints the inverter's brand: "not your model" then, not "not your inverter"."""
+    return any(proof.names_brand(t, pair["inverter"]["brand"]) for t in docs.page_texts(doc_id).values())
 
 
 def answer_confirmed(client, pair, list_ids, ref, reader=None):

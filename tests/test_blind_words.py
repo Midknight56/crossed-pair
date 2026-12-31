@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_the_confirm_step_does_not_speak_of_a_cell_of_the_battery():
     js = (ROOT / "app" / "app.js").read_text(encoding="utf-8")
     assert "battery's own cell" not in js
-    assert "Next: what this row says about your battery, and the notes of this row." in js
+    assert "Next: what this row says about your battery, and any note of the list that limits this pair." in js
 
 
 def test_a_rule_reason_names_no_cell_of_the_battery():

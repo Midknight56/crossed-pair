@@ -12,8 +12,8 @@ FIRST = (ROOT / "app" / "first.js").read_text(encoding="utf-8")
 def test_the_first_screen_cites_the_example_answers_pages():
     ex = json.loads((ROOT / "app" / "examples" / "victron-deye.json").read_text(encoding="utf-8"))
     srcs = [p["source"] for p in ex["answer"]["cable_view"]["papers"]]
-    assert "cables manual" in srcs[0] and srcs[0].endswith("page 2")
+    assert "cables manual" in srcs[0] and srcs[0].endswith("web page (page 2 of our printed copy)")
     fig = HTML[HTML.index("<figcaption><span>Victron"):]
     fig = fig[:fig.index("</figcaption>")]
-    assert "Victron cable manual, page 2" in fig and "Deye SE-G5.1 Pro-B, page 10" in fig
+    assert "Victron cable web page" in fig and "Deye SE-G5.1 Pro-B, page 10" in fig
     assert "page 94" not in HTML and "p94" not in FIRST

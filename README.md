@@ -1,6 +1,6 @@
 # Crossed Pair
 
-On 13 April 2026 a person wrote on a public solar forum that their controller "does not detect the batteries". The three batteries came from one maker, the controller from another. One person answered that the battery is not supported. Another said that its electronics must be swapped. The next day the person who asked wrote about two other systems of theirs that do work, one of them "by matching the Can H and Can L pins, and setting the dip switches". On 11 September 2026 another person asked: "Can you post a diagram of this fix?" That is the last post. On 30 December 2026 it still had no answer ([the forum thread](https://community.victronenergy.com/t/cerbo-gx-bms-can-2-deye-batteries/56450)). We do not know what caused the first fault. Crossed Pair draws that kind of diagram, from the makers' own manuals.
+On 13 April 2026 a person wrote on a public solar forum that their controller "does not detect the batteries". The three batteries came from one maker, the controller from another. The next day the same person wrote that another system of theirs does work "by matching the Can H and Can L pins, and setting the dip switches". On 11 September 2026 another person asked: "Can you post a diagram of this fix?" That is the last post. On 30 December 2026 it still had no answer ([the forum thread](https://community.victronenergy.com/t/cerbo-gx-bms-can-2-deye-batteries/56450)). We do not know what caused the first fault. Crossed Pair draws that kind of diagram, from the makers' own manuals.
 
 Many people buy the inverter from one maker and the battery from another. The two boxes must talk over a data cable, so the inverter knows how full the battery is and how much current it may take. The two makers often number the same plug in a different way. On a Victron GX device CAN-H is pin 7. On a Deye SE-G5.1 Pro-B battery it is pin 4. A straight cable then does not work.
 
@@ -45,13 +45,13 @@ Each value is read from its file by `python tools/check_readme.py`.
 | Maker lists held | 9 | [data/lists.json](data/lists.json) |
 | Manuals held | 22 | [data/manuals.json](data/manuals.json) |
 | Real pairs from maker lists | 51 | [data/pairs.jsonl](data/pairs.jsonl) |
-| Tests passed | 813 | [docs/test-log/250-all-tests.txt](docs/test-log/250-all-tests.txt) |
-| Tests failed | 0 | [docs/test-log/250-all-tests.txt](docs/test-log/250-all-tests.txt) |
-| Tests skipped | 1 | [docs/test-log/250-all-tests.txt](docs/test-log/250-all-tests.txt) |
-| Tests passed, fresh public copy | 718 | [docs/test-log/247-public-copy-tests.txt](docs/test-log/247-public-copy-tests.txt) |
-| Tests skipped, fresh public copy | 20 | [docs/test-log/247-public-copy-tests.txt](docs/test-log/247-public-copy-tests.txt) |
-| Tests passed, fresh public copy with no Node.js | 715 | [docs/test-log/248-public-copy-tests-no-node.txt](docs/test-log/248-public-copy-tests-no-node.txt) |
-| Tests skipped, fresh public copy with no Node.js | 23 | [docs/test-log/248-public-copy-tests-no-node.txt](docs/test-log/248-public-copy-tests-no-node.txt) |
+| Tests passed | 825 | [docs/test-log/254-all-tests.txt](docs/test-log/254-all-tests.txt) |
+| Tests failed | 0 | [docs/test-log/254-all-tests.txt](docs/test-log/254-all-tests.txt) |
+| Tests skipped | 1 | [docs/test-log/254-all-tests.txt](docs/test-log/254-all-tests.txt) |
+| Tests passed, fresh public copy | 730 | [docs/test-log/255-public-copy-tests.txt](docs/test-log/255-public-copy-tests.txt) |
+| Tests skipped, fresh public copy | 20 | [docs/test-log/255-public-copy-tests.txt](docs/test-log/255-public-copy-tests.txt) |
+| Tests passed, fresh public copy with no Node.js | 727 | [docs/test-log/256-public-copy-tests-no-node.txt](docs/test-log/256-public-copy-tests-no-node.txt) |
+| Tests skipped, fresh public copy with no Node.js | 23 | [docs/test-log/256-public-copy-tests-no-node.txt](docs/test-log/256-public-copy-tests-no-node.txt) |
 | Saved wire maps checked | 83 | [docs/test-log/137-wires.txt](docs/test-log/137-wires.txt) |
 | Saved wire maps wrong | 0 | [docs/test-log/137-wires.txt](docs/test-log/137-wires.txt) |
 | Pin name views checked | 468 | [docs/test-log/138-label-room.txt](docs/test-log/138-label-room.txt) |
@@ -60,7 +60,7 @@ Each value is read from its file by `python tools/check_readme.py`.
 
 ## The secret tests of the cable reader
 
-Each result file names the bar it ran against, written before the run. The bar file of version 1 is here ([docs/CABLE-TEST-BAR.md](docs/CABLE-TEST-BAR.md)). The later bar files and the git history are not, so a reader cannot check that order here. The rows were kept secret while we built the reader. Each set was run one time. For the passing test you can check the right answers yourself: [docs/CABLE-SECRET-RESULT-5.md](docs/CABLE-SECRET-RESULT-5.md) lists the pins, the page and the maker's paper of all 15 cables. After a run its rows are spent and become practice rows.
+Each result file names the bar it ran against, written before the run. The bar file of version 1 is here ([docs/CABLE-TEST-BAR.md](docs/CABLE-TEST-BAR.md)). The later bar files and the git history are not, so a reader cannot check that order here. The rows were kept secret while we built the reader. Each set was run one time. For the passing test you can check the right answers yourself: [docs/CABLE-SECRET-RESULT-5.md](docs/CABLE-SECRET-RESULT-5.md) lists the right answer of all 15 cables, with the page and the maker's paper. For 3 of these papers we found no web address. After a run its rows are spent and become practice rows.
 
 | Reader version | Cables | Wrong wires | Right | Passed | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ The first version of the app also said yes or no for a pair from the lists. Thes
 | Third test, 30 pairs | 23 matched, 1 wrong yes | 0 wrong yes | no ([docs/THIRD-TEST.md](docs/THIRD-TEST.md)) |
 | Sealed name rows, 45 rows where a number differs | 2 ended in a yes | 0 | no ([docs/NAMES-WORK.md](docs/NAMES-WORK.md)) |
 
-Now the app gives no yes or no of its own. The person confirms which list row is theirs, and the app shows that row and its notes as the maker printed them.
+Now the app gives no yes of its own. It says no only when the maker's list or its notes say no. The person confirms which list row is theirs, and the app shows that row and its notes as the maker printed them.
 
 ## How it works
 
@@ -145,7 +145,7 @@ python tools/dev_server.py
 
 `tools/words.py` reads the words of every manual page with the text reader of Windows (about 9 minutes on our computer). `tools/cut_all_rows.py` cuts the row pictures of the makers' lists (about 1.5 minutes). `tools/cut_examples.py` cuts the pictures of the makers' pages that the two saved examples show. Then open http://127.0.0.1:8765/ in a browser. The local server runs the real code, but it makes no paid call: a stand-in takes the place of the model.
 
-What a typed pair gives with no key: the copy holds one real saved reply of the model, for Victron MultiPlus-II 48/5000 with Deye SE-G5.1 Pro-B ([data/saved-replies/victron-deye.json](data/saved-replies/victron-deye.json)). Type that pair, confirm its row, and the page draws the cable from that reply after all the code checks. The grey hint in the four boxes is that pair. Any other typed pair stops at the cable step, because there is no saved reply for it. When its two manuals are among the papers that `tools/fetch_papers.py` downloads, the page draws no wire and says: "This copy has no saved reading of these two manuals, so it draws no cable here. A live answer reads them." Some pairs use a practice manual that the fetch script does not download; for those the cable step says "No manual for this one" and shows the models we hold. The two buttons "Victron and Deye" and "Felicity and Deye" open saved answers on any computer, with no setup.
+What a typed pair gives with no key: the copy holds one real saved reply of the model, for Victron MultiPlus-II 48/5000 with Deye SE-G5.1 Pro-B ([data/saved-replies/victron-deye.json](data/saved-replies/victron-deye.json)). Type that pair, confirm its row, and the page draws the cable from that reply after all the code checks. The grey hint in the four boxes is that pair. Any other typed pair stops at the cable step, because there is no saved reply for it. When its two manuals are among the papers that `tools/fetch_papers.py` downloads, the page draws no wire and says: "This copy has no saved reading of these two manuals, so it draws no cable here. A live answer reads them." Some pairs use a practice manual that the fetch script does not download; for those the app says that it holds no manual for that model, and draws no cable. The two buttons "Victron and Deye" and "Felicity and Deye" open saved answers on any computer, with no setup.
 
 Run the tests. Node.js is needed only for the tests of the page's own JavaScript; without it those tests are skipped, so a fresh copy with no Node.js passes fewer and skips more (the table gives both). On a fresh copy some tests are skipped, so the count is lower than ours: the table gives both, and a fresh copy set up by the steps above should give the public copy's numbers. They need the host build, or the saved model replies, which quote the makers' manuals and so are not published. For the same reason, in a fresh copy the wire check sees only the saved example that draws a cable (Victron and Deye), and the label check sees the two saved examples. No test can reach the model: the test setup gives no key and points every client at a dead address ([tests/conftest.py](tests/conftest.py), [tests/test_no_ai_in_tests.py](tests/test_no_ai_in_tests.py)).
 
@@ -163,7 +163,7 @@ The website runs on Cloudflare, where Windows' reader cannot run. It uses the wo
 ## Limits
 
 - Only the data cable (CAN) and the settings. Never the power cables, the fuses or the breakers. Follow each maker's manual.
-- Only the pairs and manuals that the app holds. For other models the cable step says "No manual for this one" and lists the models it holds.
+- Only the pairs and manuals that the app holds. For other models the app says that it holds no manual for them, and draws no cable.
 - 0 wrong of 15 secret cables is a small test. It does not mean the app cannot be wrong. Check the pages it shows.
 - A maker's list is a list of tested pairs. Not on the list does not prove that a pair cannot work.
 - Makers change their firmware and their lists. Each list row on the page shows the date of its list. A manual's date shows only when the app asks you to choose between two manuals. The other manual dates are in [data/manuals.json](data/manuals.json).

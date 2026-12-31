@@ -19,7 +19,8 @@ def test_a_refused_port_is_never_shown_as_the_table_to_read():
     assert v["kind"] == "no_port_table"
     assert "page" not in v and "picture" not in v and "page_picture" not in v
     assert v["heading"] == "We did not find the battery port's table in the inverter's manual"
-    assert v["ask_maker"]["line"] == "Please send me the pin table of the BMS port of the KH10."
+    assert v["ask_maker"]["line"] == ("Hello. I want to join my KH10 to a Brand LV5200 battery with a data cable. Please send me the pin "
+                                         "table of the BMS port of the KH10, so I can make that cable.")
 
 
 def test_a_page_with_no_can_label_is_never_shown_as_the_table_to_read(monkeypatch):

@@ -106,8 +106,12 @@
     // computer only when the picture has no head of its own
     // A phone picture of the model cell alone gets only that cell's column name (the last one): Brand is not in it.
     const one = r.head_in_picture && r.picture_phone && r.picture_phone !== r.picture;
+    // the phone picture leaves out the Brand cell, so its words stand under the column name
+    const bi = (r.columns || []).findIndex(c => /brand/i.test(c));
+    const brand = bi >= 0 ? (String(r.row || "").split(" | ")[bi] || "").trim() : "";
     const cols = r.columns && r.columns.length
-      ? (one ? `<div class="cols cols-wide">Columns: ${r.columns.map(esc).join(" · ")}</div><div class="cols cols-cell">Column: ${esc(r.columns[r.columns.length - 1])}</div>`
+      ? (one ? `<div class="cols cols-wide">Columns: ${r.columns.map(esc).join(" · ")}</div><div class="cols cols-cell">Column: ${esc(r.columns[r.columns.length - 1])}${
+        brand ? ` · ${esc(r.columns[bi])}: ${esc(brand)}` : ""}</div>`
         : `<div class="cols">Columns: ${r.columns.map(esc).join(" · ")}</div>`) : "";
     const tall = r.ref && r.ref.col !== undefined ? ' class="tall"' : "";
     const phone = r.picture_phone && r.picture_phone !== r.picture ? `<source media="(max-width: 700px)" srcset="${esc(r.picture_phone)}">` : "";
@@ -141,7 +145,7 @@
     out.innerHTML = `<section class="fig confirm" id="fig">${bench(`<p class="stepno">Your inverter${left > 1 ? ` · row 1 of ${left}` : ""}</p>
       <h1 class="q">${esc(res.question)}</h1>${namesTable(r)}<p class="lead hint">${esc(hint(r))}</p>
       <div class="btns"><button class="action main" id="yes">Yes, this is mine</button><button class="action quiet" id="no">No</button></div>
-      <p class="next">Next: what this row says about your battery, and the notes of this row.</p>${
+      <p class="next">Next: what this row says about your battery, and any note of the list that limits this pair.</p>${
       r.item && (r.cell || "").length > LONG_CELL ? `<details class="whole-cell"><summary>Show the whole cell</summary><p>${esc(r.cell)}</p></details>` : ""}`,
       rowFigure(r, res.meta), "row-grid")}</section>`;
     $("yes").onclick = () => send({ ref: r.ref, answer: "yes" });
@@ -184,7 +188,7 @@
         <h1 class="q">Not your inverter: <span>another model</span></h1>${namesTable(other)}
         <p class="lead hint">A number differs: ${esc(other.why.replace(", the nameplate", ", your nameplate"))}. So this row cannot answer for your inverter.</p>
         <p class="do">No other row of this list names your inverter.</p>
-        <div class="btns one">${res.cable_question ? `<button class="action main" id="cable">Show the cable from the two manuals</button>` : ""}<button class="action${res.cable_question ? " quiet" : " main"}" id="fix">Check the name I typed</button></div>`,
+        <div class="btns one">${res.cable_question ? `<button class="action main" id="cable">See what the two manuals say</button>` : ""}<button class="action${res.cable_question ? " quiet" : " main"}" id="fix">Check the name I typed</button></div>`,
         rowFigure(other, res.meta), "row-grid")}</section>`;
     } else {
       showPair();
@@ -192,8 +196,14 @@
       out.innerHTML = `<section class="fig silent notfound">${bench(`<p class="stepno">${box}</p>
         <h1 class="q">${esc(res.text)}</h1>
         <p class="lead hint">A maker's list is a yes list. A pair that is not on it may still work. The list cannot tell you.</p>
-        <div class="btns one">${res.cable_question ? `<button class="action main" id="cable">Show the cable from the two manuals</button><button class="action quiet" id="fix">Check the name I typed</button>` : `<button class="action main" id="fix">Check the name I typed</button>`}</div>`,
+        <div class="btns one">${res.cable_question ? `<button class="action main" id="cable">See what the two manuals say</button><button class="action quiet" id="fix">Check the name I typed</button>` : `<button class="action main" id="fix">Check the name I typed</button>`}</div>`,
         pagesList(res) ? `<div class="pages-box">${pagesList(res)}</div>` : "", "row-grid")}</section>`;  // phone: question first
+    }
+    if (!res.cable_question && (res.no_manual || []).length) {  // no button that can only end in "No manual"
+      const why = document.createElement("p");
+      why.className = "do no-manual";
+      why.textContent = `We hold no manual for ${res.no_manual.join(" or for ")}, so we cannot read its pins.`;
+      $("fix").closest(".btns").before(why);
     }
     if ($("cable")) $("cable").onclick = () => send({ answer: "cable", refused: refused.slice() });
     $("fix").onclick = () => { showFirst(); $("im").focus(); $("im").select(); };
@@ -263,7 +273,7 @@
   }
   function settingsEvidence(a, v) {
     if (!v.settings) return "";
-    const mine = (a.setting ? [`<li><b class="mono">${esc(a.setting)}</b> <span class="cite">as printed in the row</span></li>`] : [])
+    const mine = (a.setting ? [`<li><b class="mono">${esc(a.setting)}</b> <span class="cite">as printed in the row</span> The row does not say where to set it.</li>`] : [])
       .concat(v.settings.filter(s => s.for_this_pair).map(s => `<li><b class="mono">${esc(s.setting)}</b> <span class="cite">${srcLink(s)}</span></li>`));
     const others = v.settings.filter(s => !s.for_this_pair).map(s => `<p>${esc(stop(s.setting))} <span class="cite">${pgs(stop(s.source))}</span> ${esc(stop(s.note || ""))}</p>`).join("");
     const none = `<p><b>No setting for this pair.</b> ${a.verdict === "no_list" ? "No list names this pair." : "The row prints no setting."}</p>`;
@@ -306,6 +316,7 @@
   // The bench drawing: the two sockets, their pin names and numbers, and the wires, all from the answer's data
   function drawing(v) {
     const title = s => `<div class="port-title">${esc(s.side)}${s.port ? ` <span>·</span> ${esc(s.port)}` : ""}</div>${
+      s.source ? `<p class="port-source">${srcLink(s)}</p>` :  // its manual's address, when it answered
       s.doc ? `<p class="port-source">${esc(s.doc)}${s.page ? ", " + pgs("page " + s.page) : ""}</p>` : ""}`;
     const none = !v.wires.length;
     return `<figure class="answer-drawing plugs" id="plugs">${title(v.a)}
@@ -342,7 +353,7 @@
         <span class="route" aria-label="Inverter pin ${w.a} to battery pin ${w.b}">${w.a} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> ${w.b}</span></div>`;
     }).join("");
     return `${picked}<h1 class="cable-h">Your data cable</h1><div class="connections" aria-label="Inverter pins to battery pins">${rows}</div>${notes || ""}
-      <p class="empty-note">All other pins stay empty.</p><p class="reference caption">${esc(v.caption)}</p>
+      <p class="empty-note">All other pins stay empty.</p><p class="empty-note">The pin numbers count. The colours in the drawing are only an example.</p><p class="reference caption">${esc(v.caption)}</p>
       ${v.goes_into ? `<div class="port-note goes"><p>${esc(v.goes_into.text)}</p><p class="reference">${srcLink(v.goes_into)}</p></div>` : ""}
       ${v.check ? `<div class="caution check"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>${esc(v.check)}</p></div>` : ""}`;
   }
@@ -551,7 +562,8 @@
     e.textContent = "Type the brand and the model of both boxes.";
     e.hidden = false;
     const empty = ["ib", "im", "bb", "bm"].find(i => !$(i).value.trim());
-    if (empty) $(empty).focus();
+    if (empty) $(empty).focus({ preventScroll: true });
+    e.scrollIntoView({ block: "center" });  // on a phone the message stood under the screen, so the button looked dead
   }
 
   function showOther(res) {

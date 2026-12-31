@@ -52,7 +52,8 @@ def test_a_silent_side_shows_its_port_empty_and_the_ask_the_maker_line(monkeypat
     assert v["a"]["pins"] == {} and v["b"]["pins"]
     assert v["noport"] == "The inverter's manual we hold prints no pin table for this port."
     assert v["ask_maker"] == {"title": "Ask the maker of the inverter",
-                              "line": "Please send me the pin table of the BMS port of the S6-EH2P LV."}
+                              "line": "Hello. I want to join my S6-EH2P LV to a Renon Xcellent Plus battery with a data cable. "
+                                      "Please send me the pin table of the BMS port of the S6-EH2P LV, so I can make that cable."}
     assert v["caption"] == "No wire: the inverter's pins are not printed."
 
 

@@ -8,7 +8,8 @@
 No AI call: the replies are the saved examples, saved practice answers drawn by engine/present.py, and the server's
 own first steps that need no call (rows found in code, a pair with no manual). Each picture is measured: sideways
 scroll, text under 13 px, targets under 44 px, text contrast under 4.5 to 1, and (on the cable screens) the wires in
-the drawing against the answer's pins.
+the drawing against the answer's pins. The own manual screens are not shot: that way is off in the app. A screen that
+does not come is written in checks.json as "error", and the run then ends with exit code 1.
 """
 import copy
 import json
@@ -20,13 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-os.environ["OWN_MANUAL"] = "1"
 os.environ.setdefault("LOCAL_DAY_CAP", "10")  # no call is made: the cap only books room
 
-from engine import docs  # noqa: E402
 from tools import dev_server  # noqa: E402
 
-MADE = {}  # the made files for the file errors (tools/own_shots.py)
 from tools.shoot_first import free_port  # noqa: E402
 
 SIZES = {"1366": (1366, 900), "390": (390, 844), "360": (360, 780)}
@@ -149,15 +147,7 @@ def fixtures():
         for k, key in enumerate(keys, 1):
             fx[f"saved-{k}"] = ("reply", answer_reply(got[key]))
     acme = {"inverter": {"brand": "Acme", "model": "Q1"}, "battery": {"brand": "Pylontech", "model": "US3000C"}}
-    both = {"inverter": {"brand": "Fox ESS", "model": "H1"}, "battery": {"brand": "BSL Battery", "model": "B-LFP48-100E"}}
-    fx["no-manual"] = ("own", (acme, None))
-    fx["own-reading"] = ("own", (both, "reading"))
-    fx["own-second"] = ("own", (both, "second"))
-    fx["did-you-mean"] = ("own", ({"inverter": {"brand": "Solis", "model": "Discover HELOIS"},
-                                   "battery": {"brand": "BSL Battery", "model": "B-LFP48-100E"}}, None))
-
-    for e in ("big", "notpdf", "password", "pages", "none"):
-        fx[f"own-error-{e}"] = ("own", (acme, e))
+    fx["no-manual"] = ("post", acme)  # what a person sees today: "We hold no manual for ...", no button
     fx["confirm"] = ("post", {"inverter": {"brand": "Growatt", "model": "SPF 5000 ES"}, "battery": {"brand": "Pylontech", "model": "US3000C"}})
     fx["not-found"] = ("post", {"inverter": {"brand": "Growatt", "model": "SPF 9999 XY"}, "battery": {"brand": "Pylontech", "model": "US3000C"}})
     fx["confirm-long"] = ("post", {"inverter": {"brand": "Deye", "model": "SUN-6K-SG04LP1-EU"}, "battery": {"brand": "Deye", "model": "SE-G5.1 Pro-B"}})
@@ -180,32 +170,6 @@ def shoot(page, name, size, how, data, base, outdir):
     elif how == "reply-pick":
         page.evaluate("d => CP_TEST.render(d, d.ask)", data)
         page.click("[data-pick='0']")
-    elif how == "own":
-        pair, step = data
-        page.fill("#ib", pair["inverter"]["brand"]); page.fill("#im", pair["inverter"]["model"])
-        page.fill("#bb", pair["battery"]["brand"]); page.fill("#bm", pair["battery"]["model"])
-        page.click("#go")
-        page.wait_for_selector("#cable, #own", timeout=120000)
-        if page.query_selector("#yes"):
-            page.click("#yes")
-        elif page.query_selector("#cable"):
-            page.click("#cable")
-        page.wait_for_selector("#own", timeout=120000)
-        if step == "reading":
-            page.set_input_files("#ownfile", str(docs.doc_path("growatt-spf-3500-5000-es")))
-            page.wait_for_function("() => /Reading your file: page [3-9]/.test(document.body.innerText)", timeout=120000)
-        elif step == "second":
-            page.set_input_files("#ownfile", str(docs.doc_path("growatt-spf-3500-5000-es")))
-            page.wait_for_function("() => document.querySelector('#own') && document.querySelector('#own').dataset.side === 'battery'", timeout=300000)
-        elif step == "same":
-            f = str(docs.doc_path("growatt-spf-3500-5000-es"))
-            page.set_input_files("#ownfile", f)
-            page.wait_for_function("() => document.querySelector('#own') && document.querySelector('#own').dataset.side === 'battery'", timeout=300000)
-            page.set_input_files("#ownfile", f)
-            page.wait_for_selector("#own .err", timeout=300000)
-        elif step:
-            page.set_input_files("#ownfile", str(MADE[step]))
-            page.wait_for_selector("#own .err", timeout=300000)
     elif how == "post":
         page.fill("#ib", data["inverter"]["brand"]); page.fill("#im", data["inverter"]["model"])
         page.fill("#bb", data["battery"]["brand"]); page.fill("#bm", data["battery"]["model"])
@@ -263,12 +227,6 @@ def main():
     fx, _ = fixtures()
     cable.COVERS.clear()  # the fixtures borrow tools/cable_test.py, which keeps only its own manuals; the live server holds all
     cable.COVERS.update(held)
-    import tempfile
-    try:  # the file errors of the own manual way, only in the private repo
-        from tools import own_shots
-        MADE.update(own_shots.files(Path(tempfile.mkdtemp(prefix="look-files-"))))
-    except ImportError:
-        pass
     app = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--app=")), None)
     if app:  # the old look, from a copy of another branch's app folder
         dev_server.APP = Path(app)
@@ -303,9 +261,14 @@ def main():
         httpd.shutdown()
     old = outdir / "checks.json"
     if only and old.exists():
-        report = {**json.loads(old.read_text(encoding="utf-8"))["screens"], **report}
+        known = {f"{n}-{s}" for n in fx for s in SIZES}  # a screen that left the tool leaves checks.json too
+        report = {**{k: v for k, v in json.loads(old.read_text(encoding="utf-8"))["screens"].items() if k in known}, **report}
     (outdir / "checks.json").write_text(json.dumps({"screens": report, "script_errors": errors}, indent=1), encoding="utf-8")
     print("script errors:", errors or "none")
+    bad = [k for k, v in report.items() if "error" in v]
+    if bad:
+        print("screens that did not come:", bad)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

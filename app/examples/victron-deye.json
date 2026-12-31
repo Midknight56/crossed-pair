@@ -43,15 +43,21 @@
   "meta": {
    "victron-wiki": {
     "title": "Battery Compatibility (batteries known to have been tested)",
-    "date": "undated web page, read 2026-12-20"
+    "date": "undated web page, read 2026-12-20",
+    "link": "https://www.victronenergy.com/live/battery_compatibility:start",
+    "pdf": false
    },
    "deye-0133": {
     "title": "Approved Battery list (Deye inverters, batteries of other brands)",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "link": "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf",
+    "pdf": true
    },
    "deye-0002": {
     "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
-    "date": "2025-05-07"
+    "date": "2025-05-07",
+    "link": "https://solarcamp24.de/mediafiles/Sonstiges/Deye%20Approved%20Inverter%20list%20(DY-LV48-0002)%20%C3%98h9M%20h20250507.docx.pdf",
+    "pdf": true
    }
   },
   "proof": {
@@ -218,7 +224,9 @@
      "3": "GND",
      "7": "CAN-H",
      "8": "CAN-L"
-    }
+    },
+    "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, web page (page 2 of our printed copy)",
+    "link": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable"
    },
    "b": {
     "side": "Battery",
@@ -232,7 +240,9 @@
      "5": "CAN-L",
      "7": "485-A",
      "8": "485-B"
-    }
+    },
+    "source": "Deye SE-G5.1 Pro-B manual, page 10",
+    "link": "https://au.deyeinverter.com/deyeinverter/2026/01/14/Installationmanual-DeyeESSUserManualSE-G5.1Pro-BAUENV01_20250917.pdf#page=10"
    },
    "wires": [
     {
@@ -250,7 +260,7 @@
     {
      "title": "Inverter: what its paper prints",
      "picture": "/cuts/victron-ve-can-bms-cable-print-p2-c14f95abf4.png",
-     "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, printed copy, page 2",
+     "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, web page (page 2 of our printed copy)",
      "used": [
       7,
       8
@@ -341,7 +351,7 @@
    "notes": "Wires map Victron VE.Can CAN-H/L to Deye PCS Port CANH/L. Deye PCS port is designated for inverter communication.",
    "goes_into": {
     "text": "This cable goes into the Victron GX device (its VE.Can or BMS-Can port), not into the MultiPlus-II 48/5000 itself.",
-    "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, printed copy, page 1",
+    "source": "Victron Energy VE.Can to CAN-bus BMS cables manual, web page (page 1 of our printed copy)",
     "link": "https://www.victronenergy.com/live/battery_compatibility:can-bus_bms-cable"
    },
    "pin_one": "Pin 1: hold each plug with its clip away from you and its cable down. Pin 1 is on the left.",

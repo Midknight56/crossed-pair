@@ -41,7 +41,7 @@ def test_example_one_is_the_multiplus_with_deye_from_a_real_read():
 def test_example_one_says_the_cable_goes_into_the_gx_box_with_its_page():
     g = example("victron-deye")["answer"]["cable_view"]["goes_into"]
     assert g["text"] == "This cable goes into the Victron GX device (its VE.Can or BMS-Can port), not into the MultiPlus-II 48/5000 itself."
-    assert g["source"].endswith("printed copy, page 1")
+    assert g["source"].endswith("web page (page 1 of our printed copy)")
     assert "v.goes_into" in (APP / "app.js").read_text(encoding="utf-8")
 
 

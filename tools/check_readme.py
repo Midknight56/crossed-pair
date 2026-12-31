@@ -80,9 +80,9 @@ def _json_log(path):
 
 
 R5 = "docs/CABLE-SECRET-RESULT-5.md"
-LOG_TESTS = "docs/test-log/250-all-tests.txt"  # ours: with the saved model replies and the host build
-LOG_PUBLIC = "docs/test-log/247-public-copy-tests.txt"  # a fresh public copy, set up by the README's steps
-LOG_NO_NODE = "docs/test-log/248-public-copy-tests-no-node.txt"  # the same copy with no Node.js on the PATH
+LOG_TESTS = "docs/test-log/254-all-tests.txt"  # ours: with the saved model replies and the host build
+LOG_PUBLIC = "docs/test-log/255-public-copy-tests.txt"  # a fresh public copy, set up by the README's steps
+LOG_NO_NODE = "docs/test-log/256-public-copy-tests-no-node.txt"  # the same copy with no Node.js on the PATH
 LOG_WIRES = "docs/test-log/137-wires.txt"
 LOG_LABELS = "docs/test-log/138-label-room.txt"
 

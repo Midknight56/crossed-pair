@@ -485,12 +485,14 @@ def _can_pair(port):
 def _side(port, which, manuals):
     if not port:
         doc = (manuals or {}).get(which)
-        return {"side": SIDE[which], "port": "", "doc": doc_title(doc), "page": None, "pins": {}}
+        return {"side": SIDE[which], "port": "", "doc": doc_title(doc), "page": None, "pins": {},
+                **({"source": doc_title(doc), **_link(doc)} if doc else {})}
     shown = dict(_printed(port))
     # every pin our rule reads as CAN-H or CAN-L is named ("BAT CAN H": CAN-H)
     shown.update({n: lab for n, lab in (port.get("pins") or {}).items() if norm_signal(lab) in ("CANH", "CANL")})
     return {"side": SIDE[which], "port": port.get("name", ""), "doc": doc_title(port["doc"]), "page": _page(port),
-            "pins": {str(n): short_label(lab) for n, lab in sorted(shown.items(), key=lambda kv: int(kv[0]))}}
+            "pins": {str(n): short_label(lab) for n, lab in sorted(shown.items(), key=lambda kv: int(kv[0]))},
+            "source": f"{doc_title(port['doc'])}{at(port['doc'], _page(port))}", **_link(port["doc"], _page(port))}
 
 
 # A web page we hold as text, with a PDF print of the same page beside it: the cut comes from the print.
@@ -527,11 +529,11 @@ def _paper(port, which, used):
     else:  # columns for two or more ports: the rings stay in this port's column
         picture = pin_cut(port["doc"], port["page"], labels, cells=cells)
         notes = printed_notes(port["doc"], port["page"], *cells) if picture else []
-    source = f"{doc_title(port['doc'])}" + (f", page {port['page']}" if port["page"] else "")
+    source = f"{doc_title(port['doc'])}{at(port['doc'], port['page'])}"
     if not picture and port["page"]:
         copy = print_cut(port["doc"], labels)
         if copy:
-            picture, source = copy[0], f"{doc_title(port['doc'])}, printed copy, page {copy[1]}"
+            picture, source = copy[0], f"{doc_title(port['doc'])}{at(port['doc'], copy[1], copy=True)}"
     ringed = (cut_info(picture) or {}).get("rings")
     if picture and ringed is not None and ringed < len(find):  # say why a used pin has no ring on the page
         notes = notes + [f"No ring on this page for pin {', '.join(str(n) for n in sorted(find))}: "
@@ -585,7 +587,7 @@ def _settings(cable):
         if not has_value(s["setting"]):
             continue
         page = _fact_page(s.get("doc"), s.get("page"), s["setting"])
-        item = {"setting": s["setting"], "source": f"{doc_title(s.get('doc'))}" + (f", page {page}" if page else ""),
+        item = {"setting": s["setting"], "source": f"{doc_title(s.get('doc'))}{at(s.get('doc'), page)}",
                 **_link(s.get("doc"), page),
                 "for_this_pair": s.get("for_this_pair", True)}
         if s.get("note"):
@@ -596,6 +598,27 @@ def _settings(cable):
 
 def _model(pair, which):
     return pair["inverter" if which == "a" else "battery"]["model"]
+
+
+def ask_line(pair, side):
+    """The question for the maker of one box: a greeting, the other box by brand and model, and what the table is for."""
+    other = "b" if side == "a" else "a"
+    part = pair["battery" if other == "b" else "inverter"]
+    mine, theirs = (f"my {_model(pair, side)}", f"a {part['brand'].strip()} {part['model'].strip()} {BOX[other]}")
+    if side == "b":
+        mine = f"my {_model(pair, side)} battery"
+    return (f"Hello. I want to join {mine} to {theirs} with a data cable. Please send me the pin table of the BMS port "
+            f"of the {_model(pair, side)}, so I can make that cable.")
+
+
+def at(doc, page, copy=False):
+    """The page part of a source line. A web page (held as text) has no pages of its own, so the line says that the
+    link opens a web page, and which page of our printed copy shows the table."""
+    if not page:
+        return ""
+    if copy or (doc and docs.FILES.get(doc) and docs.is_text(doc)):  # a printed copy is only made of a web page
+        return f", web page (page {page} of our printed copy)"
+    return f", page {page}"
 
 
 # The rule: no cable is shown to anyone until one secret run passes both marks (0 wrong, at
@@ -630,7 +653,7 @@ def _pages_of(cable):
         for p in ports[:1]:
             # no picture: a cut with no label gives the whole page, too small to read (seen 28 Dec 2026)
             out.append({"side": SIDE.get(s, s), "doc": p["doc"], "page": p["page"],
-                        "source": f"{doc_title(p['doc'])}, page {p['page']}", **_link(p["doc"], p["page"])})
+                        "source": f"{doc_title(p['doc'])}{at(p['doc'], p['page'])}", **_link(p["doc"], p["page"])})
     return out
 
 
@@ -754,7 +777,7 @@ def _no_port_table(side, pair):
             "heading": f"We did not find the battery port's table in the {box}'s manual",
             "text": "We draw no cable, and we show no table: the tables we found are for other ports. Ask the maker.",
             "ask_maker": {"title": f"Ask the maker of the {box}",
-                          "line": f"Please send me the pin table of the BMS port of the {_model(pair, side)}."}}
+                          "line": ask_line(pair, side)}}
 
 
 def _unsure_view(side, doc, page):
@@ -762,7 +785,7 @@ def _unsure_view(side, doc, page):
     whole = pin_cut(doc, page, [])
     cut = pin_cut(doc, page, _can_labels(doc, page)) or whole
     v = {"kind": "unsure", "text": SAY_UNSURE, "side": side, "doc": doc, "page": page,
-         "source": f"{doc_title(doc)}" + (f", page {page}" if page else ""), **_link(doc, page),
+         "source": f"{doc_title(doc)}{at(doc, page)}", **_link(doc, page),
          "picture": cut, "page_picture": whole}
     info = cut_info(cut) if cut != whole else None
     if info:
@@ -879,7 +902,7 @@ def _choice_cuts(cable, side, ports):
         labels = [(lab, True) for p in (cable.get("ports") or {}).get(side, []) if (p["doc"], p["page"]) == (doc, page)
                   for n, lab in p["pins"].items() if norm_signal(lab) in ("CANH", "CANL")]
         pic = pin_cut(doc, page, labels, every_hit=True)
-        papers.append({"picture": pic, **({"whole": True} if _whole(pic) else {}), "source": f"{doc_title(doc)}, page {page}",
+        papers.append({"picture": pic, **({"whole": True} if _whole(pic) else {}), "source": f"{doc_title(doc)}{at(doc, page)}",
                        **_link(doc, page)})
     return papers
 
@@ -961,7 +984,7 @@ def _cable_view(cable, pair):
     if wires and a and a["doc"] in GOES_INTO:
         g = GOES_INTO[a["doc"]]
         v["goes_into"] = {"text": g["text"].format(model=_model(pair, "a")),
-                          "source": f"{doc_title(a['doc'])}, printed copy, page {g['page']}", **_link(a["doc"])}
+                          "source": f"{doc_title(a['doc'])}{at(a['doc'], g['page'])}", **_link(a["doc"])}
     odd = [(s, not_plug(p["name"])) for p, s in ((a, "a"), (b, "b")) if p and not_plug(p.get("name"))]
     if wires and odd:  # never drawn as an 8 pin plug: the person reads the paper's table
         v["not_plug"] = [{"side": s, "say": f"The {BOX[s]}'s port is a {k}, not a network plug. "
@@ -1032,5 +1055,5 @@ def _cable_view(cable, pair):
             s = missing[0]
             v["noport"] = f"The {BOX[s]}'s manual we hold prints no pin table for this port."
             v["ask_maker"] = {"title": f"Ask the maker of the {BOX[s]}",
-                              "line": f"Please send me the pin table of the BMS port of the {_model(pair, s)}."}
+                              "line": ask_line(pair, s)}
     return v

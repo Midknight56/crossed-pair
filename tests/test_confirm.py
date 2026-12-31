@@ -6,7 +6,7 @@ reaches the paid part. No row: "We did not find your inverter on this list." wit
 import pytest
 
 from engine import confirm as confirm_mod
-from engine.serve import NOT_FOUND_TEXT, Server
+from engine.serve import NO_TO_ROW_TEXT, NOT_FOUND_TEXT, Server
 
 PAIR = {"id": "T1", "inverter": {"brand": "Deye", "model": "SUN-5K-SG04LP1-EU"},
         "battery": {"brand": "Pylontech", "model": "US3000C"}}
@@ -142,7 +142,7 @@ def test_no_to_one_row_offers_the_rows_left_and_no_to_the_last_says_not_on_this_
     out = s.answer("v", PAIR, confirm={"ref": ROW_A["ref"], "answer": "no"})
     assert out["state"] == "confirm_name" and [r["ref"] for r in out["rows"]] == [ROW_C["ref"]]
     out = s.answer("v", PAIR, confirm={"ref": ROW_C["ref"], "answer": "no", "refused": [ROW_A["ref"]]})
-    assert out["state"] == "not_found" and out["text"] == NOT_FOUND_TEXT
+    assert out["state"] == "not_found" and out["text"] == NO_TO_ROW_TEXT  # the person said no (found by a new user)
     assert calls == [] and spent(s) == 0
 
 

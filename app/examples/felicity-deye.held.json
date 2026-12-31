@@ -19,11 +19,15 @@
   "meta": {
    "deye-0133": {
     "title": "Approved Battery list (Deye inverters, batteries of other brands)",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "link": "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf",
+    "pdf": true
    },
    "deye-0002": {
     "title": "Compatible Inverter list (Deye batteries, inverters of other brands)",
-    "date": "2025-05-07"
+    "date": "2025-05-07",
+    "link": "https://solarcamp24.de/mediafiles/Sonstiges/Deye%20Approved%20Inverter%20list%20(DY-LV48-0002)%20%C3%98h9M%20h20250507.docx.pdf",
+    "pdf": true
    }
   },
   "cable": {
@@ -94,7 +98,9 @@
     "port": "",
     "doc": "Felicity Solar IVEM-LV series manual (IVEM3024-LV, IVEM3048-LV, IVEM5048-LV)",
     "page": null,
-    "pins": {}
+    "pins": {},
+    "source": "Felicity Solar IVEM-LV series manual (IVEM3024-LV, IVEM3048-LV, IVEM5048-LV)",
+    "link": "https://cdn.autosolar.co/pdf/manual-de-usuario-ivem5048-lv-felicity-solar.pdf"
    },
    "b": {
     "side": "Battery",
@@ -108,7 +114,9 @@
      "5": "CAN-L",
      "7": "485-A",
      "8": "485-B"
-    }
+    },
+    "source": "Deye SE-G10.2 manual, page 21",
+    "link": "https://wmzogdtkqfcuckrjxckl.supabase.co/storage/v1/object/public/products/manuals/wtuw5lf1vlqv8f3vssoko6kvwsb0wqorazgengqh-1766318213663.pdf#page=21"
    },
    "wires": [],
    "papers": [
@@ -162,7 +170,7 @@
    "noport": "The inverter's manual we hold prints no pin table for this port.",
    "ask_maker": {
     "title": "Ask the maker of the inverter",
-    "line": "Please send me the pin table of the BMS port of the IVEM5048-LV."
+    "line": "Hello. I want to join my IVEM5048-LV to a Deye SE-G10.2 battery with a data cable. Please send me the pin table of the BMS port of the IVEM5048-LV, so I can make that cable."
    }
   }
  },

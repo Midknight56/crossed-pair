@@ -46,7 +46,7 @@ def shown_caption(browser, width):
 
 
 def test_the_phone_caption_names_only_the_column_in_the_picture(browser):
-    assert shown_caption(browser, 390) == ["Column: Inverter Type"]
+    assert shown_caption(browser, 390) == ["Column: Inverter Type · Inverter Brand: Growatt"]  # the brand as words (found by a new user)
 
 
 def test_the_computer_picture_shows_both_columns_and_keeps_its_caption(browser):

@@ -101,7 +101,9 @@ def test_server_runs_the_cable_question_when_no_list_names_the_pair(tmp_path):
         return {"verdict": "no_list"}, 0.006
     srv = server(tmp_path, [], confirm_fn)
     first = srv.answer("v", NOBODY)
-    assert first["state"] == "not_found" and first.get("cable_question") is True
+    # we hold no manual for this Easun, so the page offers no "See what the two manuals say" (found by a new user);
+    # the server still answers the cable question when it is sent
+    assert first["state"] == "not_found" and first.get("cable_question") is False
     out = srv.answer("v", NOBODY, confirm={"answer": "cable"})
     assert out["mode"] == "live" and out["state"] == "answer" and calls == [None]
     assert srv.ledger.spent_total() == pytest.approx(0.006)

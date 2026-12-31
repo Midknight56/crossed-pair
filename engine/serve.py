@@ -220,6 +220,7 @@ class SpendLedger:
 
 _UNSET = object()
 NOT_FOUND_TEXT = "We did not find your inverter on this list."
+NO_TO_ROW_TEXT = "You said that this row is not yours."  # after "No": the row was found, the person said no
 CONFIRM_QUESTION = "Is this your inverter?"
 NO_ROW = {"no_row": True}  # the cable question with no confirmed row (confirm_fn gets None)
 NO_ROW_REFUSED = {"no_row": True, "refused": True}  # the same after the person said no to a row that names the pair
@@ -227,8 +228,11 @@ REFUSED_TEXT = "You said that this row is not yours, so no list row stands behin
 REFUSED_CAVEAT = "The cable is only the first step."
 
 
-def not_found(pair, meta, pages=None):
-    """(words, side): the box that was not found. A list belongs to the maker its id starts with (pylontech-2.38)."""
+def not_found(pair, meta, pages=None, brand_on=None):
+    """(words, side): the box that was not found. A list belongs to the maker its id starts with (pylontech-2.38).
+    Two lists are "these lists"; a list that prints the inverter's brand gets "not your model"."""
+    n = len(list(pages or meta or {}))
+    where = "on this list" if n <= 1 else "on these lists"
     makers = {lid.split("-")[0] for lid in list(meta or {}) + list(pages or {})}
     first = {s: pair[s]["brand"].strip().split()[0].lower() if pair[s]["brand"].strip() else "" for s in pair
              if s in ("inverter", "battery")}
@@ -236,8 +240,25 @@ def not_found(pair, meta, pages=None):
         return (f"We hold no maker's list for {pair['inverter']['brand'].strip()} or for "
                 f"{pair['battery']['brand'].strip()}."), "pair"
     if first["inverter"] in makers and first["battery"] not in makers:
-        return "We did not find your battery on this list.", "battery"
-    return NOT_FOUND_TEXT, "inverter"
+        return f"We did not find your battery {where}.", "battery"
+    if brand_on:
+        on = "this list" if n <= 1 else ("one of these lists" if len(brand_on) == 1 else "these lists")
+        return f"We found {pair['inverter']['brand'].strip()} on {on}, but not your model.", "inverter"
+    return f"We did not find your inverter {where}.", "inverter"
+
+
+def both_held(pair):
+    """The cable step can read both boxes only when we hold a manual for each; else no "See what the two manuals say"."""
+    from engine.cable import manuals_for
+    return all(manuals_for(pair).values())
+
+
+def no_manual(pair):
+    """The boxes we hold no manual for, as typed: the page says why it offers no "See what the two manuals say"."""
+    from engine.cable import manuals_for
+    got = manuals_for(pair)
+    return [f"{pair[s]['brand'].strip()} {pair[s]['model'].strip()}" for s, k in (("inverter", "a"), ("battery", "b"))
+            if not got[k]]
 # what the page gets of an offered row; inner scores stay on the server
 ROW_FIELDS = ("ref", "doc", "page", "row", "cell", "printed", "label", "typed", "kind", "why", "printed_marks", "typed_marks",
               "can_confirm", "picture", "picture_phone", "head_in_picture", "columns", "item", "list_name")
@@ -345,10 +366,12 @@ class Server:
         if held == "public":
             self.public_slots.release()
 
-    def _offer(self, door, rows, pages, meta=None):
+    def _offer(self, door, rows, pages, meta=None, pair=None):
         left = [r for r in rows if r["can_confirm"]]
         if not left:
-            return {"door": door, "mode": "confirm", "state": "not_found", "text": NOT_FOUND_TEXT, "cable_question": True, "pages": pages,
+            return {"door": door, "mode": "confirm", "state": "not_found", "text": NOT_FOUND_TEXT,
+                    "cable_question": both_held(pair) if pair else True,
+                    "no_manual": no_manual(pair) if pair else [], "pages": pages,
                     "rows": [{k: r.get(k) for k in ROW_FIELDS} for r in rows],  # rows of another model, as such
                     "meta": meta or {}}
         return {"door": door, "mode": "confirm", "state": "confirm_name", "question": CONFIRM_QUESTION,
@@ -367,10 +390,11 @@ class Server:
         rows, pages, meta = found["rows"], found.get("pages", {}), found.get("meta", {})
         if confirm is None:
             if not rows:
-                words, side = not_found(pair, meta, pages)
+                words, side = not_found(pair, meta, pages, found.get("brand_on"))
                 return {"door": door, "mode": "confirm", "state": "not_found", "text": words, "side": side,
-                        "cable_question": True, "pages": pages, "rows": [], "meta": meta}, None
-            return self._offer(door, rows, pages, meta), None
+                        "cable_question": both_held(pair), "no_manual": no_manual(pair), "pages": pages, "rows": [],
+                        "meta": meta}, None
+            return self._offer(door, rows, pages, meta, pair), None
         bad = {"door": door, "mode": "confirm", "state": "bad_confirm"}
         if isinstance(confirm, dict) and confirm.get("answer") == "cable":
             # step 5: the cable question with no row, only when no row the person may confirm is left
@@ -387,10 +411,10 @@ class Server:
             refused = [x for x in (confirm.get("refused") or []) if isinstance(x, dict)] + [row["ref"]]
             rest = [r for r in rows if r["ref"] not in refused]
             if not any(r["can_confirm"] for r in rest):
-                return {"door": door, "mode": "confirm", "state": "not_found", "text": NOT_FOUND_TEXT, "side": "inverter",
-                        "cable_question": True,
+                return {"door": door, "mode": "confirm", "state": "not_found", "text": NO_TO_ROW_TEXT, "side": "inverter",
+                        "cable_question": both_held(pair), "no_manual": no_manual(pair),
                         "pages": pages, "rows": [], "meta": meta}, None
-            return self._offer(door, rest, pages, meta), None
+            return self._offer(door, rest, pages, meta, pair), None
         if not row["can_confirm"]:
             return dict(bad, why="a number differs: this row is another model and cannot be confirmed"), None
         return None, row
